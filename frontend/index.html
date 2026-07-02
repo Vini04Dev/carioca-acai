@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Carioca Açaí</title>
+    <!-- Favicon - caminho absoluto da raiz -->
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- HEADER -->
+    <!-- ============================================================ -->
+    <header class="header">
+        <div class="header-logo" onclick="window.location.href='index.html'">
+            <img src="templates/logo.png" alt="Carioca" onerror="this.style.display='none'">
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link active">Início</a>
+            <a href="carrinho.html" class="nav-link">
+                <i class="fa-solid fa-cart-shopping"></i> Carrinho
+                <span class="cart-badge" id="cartBadgeHeader">0</span>
+            </a>
+            <a href="promocoes.html" class="nav-link">Promoções</a>
+            <a href="sobrenos.html" class="nav-link">Sobre</a>
+            <a href="pedido.html" class="nav-link primary">Pedido</a>
+        </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- BANNER COM SOBREPOSIÇÃO -->
+    <!-- ============================================================ -->
+    <header class="header-container">
+        <div class="banner-wrapper">
+            <img src="templates/banner.jpg" alt="Banner" class="banner-img" onerror="this.style.display='none'">
+        </div>
+        <div class="profile-wrapper">
+            <div class="logo-box">
+                <img src="templates/logo.png" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+            </div>
+            <div class="info-box">
+                <h1 class="store-name">Carioca Açai</h1>
+                <p class="store-location"><i class="fa-solid fa-location-dot"></i> S.S. Paraíso - MG</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- SEÇÃO DESTAQUES (3 produtos fixos, sem carrossel) -->
+    <!-- ============================================================ -->
+    <section class="destaques-section">
+        <div class="destaques-header">
+            <h2>Destaques</h2>
+            <div class="line"></div>
+        </div>
+        <div class="destaques-grid" id="destaquesGrid">
+            <!-- Cards gerados via JS -->
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- CATÁLOGO -->
+    <!-- ============================================================ -->
+    <section class="catalog-section">
+        <div class="catalog-header">
+            <h2>Cardápio</h2>
+            <div class="line"></div>
+        </div>
+        <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FOOTER -->
+    <!-- ============================================================ -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="templates/logo.png" alt="Carioca Açai" onerror="this.style.display='none'">
+                    <p>O melhor açaí e sacolé gourmet de São Sebastião do Paraíso.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Atendimento</h4>
+                    <a>(00) 00000-0000</a>
+                    <a>contato@exemplo.com</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Informações</h4>
+                    <a href="sobrenos.html">Sobre nós</a>
+                    <a href="promocoes.html">Promoções</a>
+                </div>
+            </div>
+
+            <div class="footer-academic">
+                <img class="ufla-logo" src="templates/logo_ufla.png" alt="UFLA" onerror="this.style.display='none'">
+                <div class="acad-divider"></div>
+                <div class="acad-info">
+                    <span class="label">Fundamentos em Nuvem</span>
+                    <span class="name">Discente: Sergio Vinicius Santos</span>
+                    <span class="role">Docente: Rodrigo Aparecido</span>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2025 Carioca Açai — Todos os direitos reservados</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

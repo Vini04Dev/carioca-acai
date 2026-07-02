@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - Carioca Açaí</title>
+    <!-- Favicon - caminho absoluto da raiz -->
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cart-page {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: calc(100vh - 80px - 70px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .cart-page .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-500);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 20px;
+            transition: color var(--transition);
+            align-self: flex-start;
+            flex-shrink: 0;
+        }
+        .cart-page .back-link:hover {
+            color: var(--black);
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            box-shadow: var(--glass-shadow);
+            gap: 12px;
+        }
+        .cart-item .item-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .cart-item .item-info h4 {
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .cart-item .item-info p {
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+        .cart-item .item-price {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 17px;
+            white-space: nowrap;
+        }
+        .cart-item .item-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .cart-item .item-actions button {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--gray-200);
+            background: white;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .cart-item .item-actions button:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .cart-item .item-actions .qty {
+            font-weight: 700;
+            min-width: 24px;
+            text-align: center;
+        }
+        .cart-item .item-actions .remove-btn {
+            color: #dc3545;
+            border-color: #dc3545;
+            margin-left: 4px;
+        }
+        .cart-item .item-actions .remove-btn:hover {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+        .cart-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray-400);
+        }
+        .cart-empty i {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 16px;
+        }
+        .cart-empty p {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        .cart-empty .btn-home {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 12px 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all var(--transition);
+        }
+        .cart-empty .btn-home:hover {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-top: 2px dashed var(--gray-200);
+            margin-top: 16px;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        .cart-total span:last-child {
+            color: var(--primary);
+        }
+        .btn-checkout {
+            width: 100%;
+            padding: 16px;
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .btn-checkout:hover {
+            background: #1da85c;
+            transform: scale(1.01);
+        }
+        .btn-checkout:disabled {
+            background: var(--gray-300);
+            cursor: not-allowed;
+            transform: none;
+        }
+        .btn-clear {
+            background: none;
+            border: none;
+            color: var(--gray-400);
+            cursor: pointer;
+            font-size: 13px;
+            text-decoration: underline;
+            margin-top: 10px;
+            font-family: var(--font);
+        }
+        .btn-clear:hover {
+            color: var(--danger);
+        }
+        #cartContainer {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-logo" onclick="window.location.href='index.html'">
+            <img src="templates/logo.png" alt="Carioca">
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Início</a>
+            <a href="carrinho.html" class="nav-link active">
+                <i class="fa-solid fa-cart-shopping"></i> Carrinho
+                <span class="cart-badge" id="cartBadgeHeader">0</span>
+            </a>
+            <a href="promocoes.html" class="nav-link">Promoções</a>
+            <a href="sobrenos.html" class="nav-link">Sobre</a>
+            <a href="pedido.html" class="nav-link primary">Pedido</a>
+        </div>
+    </header>
+
+    <main class="cart-page">
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+        <div id="cartContainer"></div>
+    </main>
+
+    <div class="toast" id="toast">Item removido</div>
+
+    <script>
+        // ================================================================
+        // CARRINHO
+        // ================================================================
+        function getCart() {
+            return JSON.parse(localStorage.getItem('carioca_carrinho') || '[]');
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('carioca_carrinho', JSON.stringify(cart));
+            updateBadge();
+        }
+
+        function updateBadge() {
+            const cart = getCart();
+            const total = cart.reduce((sum, item) => sum + (item.quantidade || 1), 0);
+            document.querySelectorAll('#cartBadgeHeader').forEach(el => {
+                el.textContent = total;
+                el.style.display = total > 0 ? 'inline' : 'none';
+            });
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartContainer');
+            const cart = getCart();
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                        <p>Sua sacola está vazia</p>
+                        <a href="index.html" class="btn-home">Ver Cardápio</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let total = 0;
+            let html = cart.map((item, index) => {
+                const preco = item.preco || 0;
+                const qtd = item.quantidade || 1;
+                const subtotal = preco * qtd;
+                total += subtotal;
+                return `
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <h4>${item.nome || 'Produto'}</h4>
+                            <p>${item.descricao || ''}</p>
+                        </div>
+                        <div class="item-actions">
+                            <button onclick="changeQty(${index}, -1)">−</button>
+                            <span class="qty">${qtd}</span>
+                            <button onclick="changeQty(${index}, 1)">+</button>
+                            <button class="remove-btn" onclick="removeItem(${index})">✕</button>
+                        </div>
+                        <div class="item-price">R$ ${subtotal.toFixed(2).replace('.', ',')}</div>
+                    </div>
+                `;
+            }).join('');
+
+            html += `
+                <div class="cart-total">
+                    <span>Total</span>
+                    <span>R$ ${total.toFixed(2).replace('.', ',')}</span>
+                </div>
+                <button class="btn-checkout" onclick="finalizarPedido()">
+                    <i class="fa-brands fa-whatsapp"></i> Finalizar Pedido
+                </button>
+                <div style="text-align:center;margin-top:10px;">
+                    <button class="btn-clear" onclick="limparCarrinho()">Esvaziar carrinho</button>
+                </div>
+            `;
+
+            container.innerHTML = html;
+            updateBadge();
+        }
+
+        function changeQty(index, delta) {
+            const cart = getCart();
+            if (!cart[index]) return;
+            const newQty = Math.max(1, (cart[index].quantidade || 1) + delta);
+            cart[index].quantidade = newQty;
+            saveCart(cart);
+            renderCart();
+        }
+
+        function removeItem(index) {
+            const cart = getCart();
+            cart.splice(index, 1);
+            saveCart(cart);
+            renderCart();
+            toast('Item removido');
+        }
+
+        function limparCarrinho() {
+            if (confirm('Tem certeza que deseja esvaziar o carrinho?')) {
+                saveCart([]);
+                renderCart();
+                toast('Carrinho esvaziado');
+            }
+        }
+
+        function finalizarPedido() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                toast('Carrinho vazio!');
+                return;
+            }
+
+            window.location.href = 'pedido.html?finalizar=true';
+        }
+
+        function toast(message) {
+            const el = document.getElementById('toast');
+            el.textContent = message;
+            el.classList.add('show');
+            clearTimeout(el._timeout);
+            el._timeout = setTimeout(() => el.classList.remove('show'), 2500);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCart();
+        });
+    </script>
+
+</body>
+</html>
