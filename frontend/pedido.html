@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Montar Pedido - Carioca Açaí</title>
+    <!-- Favicon - caminho absoluto da raiz -->
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.png" type="image/x-icon">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .order-page {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .order-page .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-500);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 16px;
+            transition: color var(--transition);
+        }
+        .order-page .back-link:hover {
+            color: var(--black);
+        }
+        .order-page .glass {
+            padding: 1.5rem 2rem 2rem;
+            border-radius: var(--radius);
+        }
+
+        .step-dot-order {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            cursor: pointer;
+            gap: 4px;
+        }
+        .step-dot-order .circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--gray-200);
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        .step-dot-order .label {
+            font-size: 0.5rem;
+            color: var(--gray-400);
+            text-align: center;
+        }
+        .step-content-order {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .step-content-order.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delivery-opt-order {
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .delivery-opt-order:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .delivery-opt-order.selected {
+            border-color: var(--primary);
+            background: #f8f0f9;
+            box-shadow: 0 0 0 3px rgba(106,42,107,0.12);
+        }
+
+        .payment-opt-order {
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .payment-opt-order:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .payment-opt-order.selected {
+            border-color: var(--primary);
+            background: #f8f0f9;
+            box-shadow: 0 0 0 3px rgba(106,42,107,0.12);
+        }
+
+        .btn-primary-order {
+            flex: 1;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary-order:hover {
+            background: var(--primary-dark);
+        }
+        .btn-secondary-order {
+            background: var(--gray-200);
+            color: var(--text-dark);
+            border: none;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-secondary-order:hover {
+            background: #ccc;
+        }
+        .btn-secondary-action {
+            background: var(--gray-200);
+            color: var(--text-dark);
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex: 1;
+        }
+        .btn-secondary-action:hover {
+            background: #ccc;
+        }
+        .btn-primary-action {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex: 1;
+        }
+        .btn-primary-action:hover {
+            background: var(--primary-dark);
+        }
+        .btn-row-order {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .btn-row-center {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+            justify-content: center;
+        }
+        .order-summary-box {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+            border: 1px solid var(--border-color);
+        }
+        .order-summary-box .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+        }
+        .order-summary-box .row:last-child {
+            border-bottom: none;
+        }
+        .order-summary-box .row.total {
+            border-top: 2px solid var(--border-color);
+            padding-top: 12px;
+            margin-top: 4px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--primary);
+            border-bottom: none;
+        }
+        .order-summary-box .row .label {
+            color: var(--gray-400);
+            font-weight: 400;
+        }
+        .order-summary-box .row .value {
+            font-weight: 500;
+            text-align: right;
+            max-width: 55%;
+            word-break: break-word;
+        }
+        .qty-control-order {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px 0;
+        }
+        .qty-control-order button {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            background: var(--white);
+            font-size: 1.4rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .qty-control-order button:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .qty-control-order .qty-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .size-opt {
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .size-opt:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .size-opt.selected {
+            border-color: var(--primary);
+            background: #f8f0f9;
+            box-shadow: 0 0 0 3px rgba(106,42,107,0.12);
+        }
+
+        .ingr-opt {
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 6px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .ingr-opt:hover {
+            transform: scale(1.02);
+        }
+        .ingr-opt.selected {
+            border-color: var(--primary);
+            background: #f8f0f9;
+        }
+
+        .decision-card {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+        .decision-card .decision-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 12px;
+        }
+        .decision-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .decision-card p {
+            color: var(--gray-500);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            .order-page {
+                padding: 1rem;
+            }
+            .order-page .glass {
+                padding: 1rem;
+            }
+            .step-dot-order .label {
+                font-size: 0.4rem;
+            }
+            .step-dot-order .circle {
+                width: 26px;
+                height: 26px;
+                font-size: 0.6rem;
+            }
+            .btn-row-center {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+        @media (max-width: 400px) {
+            .products-grid-order {
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+            }
+            .product-opt-order {
+                padding: 10px 6px;
+            }
+            .product-opt-order .emoji {
+                font-size: 1.5rem;
+            }
+            .product-opt-order .name {
+                font-size: 0.65rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-logo" onclick="window.location.href='index.html'">
+            <img src="templates/logo.png" alt="Carioca">
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Início</a>
+            <a href="carrinho.html" class="nav-link">
+                <i class="fa-solid fa-cart-shopping"></i> Carrinho
+                <span class="cart-badge" id="cartBadgeHeader">0</span>
+            </a>
+            <a href="promocoes.html" class="nav-link">Promoções</a>
+            <a href="sobrenos.html" class="nav-link">Sobre</a>
+            <a href="pedido.html" class="nav-link primary active">Pedido</a>
+        </div>
+    </header>
+
+    <main class="order-page">
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Voltar ao cardápio</a>
+
+        <div class="glass">
+            <div id="orderApp">
+                <div style="display:flex;gap:4px;margin-bottom:20px;flex-wrap:wrap;">
+                    <div class="step-dot-order" data-step="2"><div class="circle">2</div><span class="label">Tamanho</span></div>
+                    <div class="step-dot-order" data-step="3"><div class="circle">3</div><span class="label">Ingredientes</span></div>
+                    <div class="step-dot-order" data-step="4"><div class="circle">4</div><span class="label">Qtd</span></div>
+                    <div class="step-dot-order" data-step="5"><div class="circle">5</div><span class="label">Decisão</span></div>
+                    <div class="step-dot-order" data-step="6"><div class="circle">6</div><span class="label">Entrega</span></div>
+                    <div class="step-dot-order" data-step="7"><div class="circle">7</div><span class="label">Pagamento</span></div>
+                </div>
+                <div id="orderContent"></div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ================================================================
+        // SISTEMA DE PEDIDO
+        // ================================================================
+        const NUMERO_WHATSAPP = '5500000000000';
+
+        const produtosData = {
+            'acai': {
+                nome: 'Açaí',
+                emoji: '🥣',
+                tamanhos: [
+                    { nome: '330ml', preco: 19.00 },
+                    { nome: '550ml', preco: 21.00 },
+                    { nome: '770ml', preco: 23.00 }
+                ],
+                ingredientes: {
+                    adicionais: ['Banana','Morango','Kiwi','Uva','Manga','Salada de Frutas','Leite Ninho','Ovomaltine','Aveia','Castanha','Granola','Paçoca','Amendoim','Sucrilhos','Chocoball (chocolate)','Chocoball (mesclado)','Coco Ralado','Confete','Granulado','Gotas de Chocolate','Sonho de Valsa','Ouro Branco','Leite Condensado','Mel','Cobertura de Chocolate','Cobertura de Morango','Mousse de Morango','Mousse de Maracujá','Mousse de Limão'],
+                    sorvetes: ['Creme','Sensação','Bombom Branco'],
+                    especiais: [
+                        { nome: 'Creme de Leitinho', preco: 6.00 },
+                        { nome: 'Creme de Ovomaltine', preco: 6.00 },
+                        { nome: 'Nutella', preco: 6.00 }
+                    ],
+                    adicionaisGratis: 4,
+                    extraPreco: 3.00
+                }
+            },
+            'copo-frutas': {
+                nome: 'Copo de Frutas',
+                emoji: '🍎',
+                tamanhos: [
+                    { nome: '400ml', preco: 16.00 },
+                    { nome: '500ml', preco: 18.00 }
+                ],
+                ingredientes: {
+                    frutas: ['Mamão','Morango','Banana','Uva','Manga'],
+                    complementos: ['Leite Condensado','Mel','Granola'],
+                    frutasMax: 4,
+                    complementosMax: 2
+                }
+            },
+            'sacole': {
+                nome: 'Sacolé',
+                emoji: '🍦',
+                tamanhos: [
+                    { nome: 'Paçoquinha', preco: 7.00 },
+                    { nome: 'Açaí com Leite Condensado', preco: 7.00 },
+                    { nome: 'Morango com Nutella', preco: 8.00 },
+                    { nome: 'Ninho com Nutella', preco: 8.00 },
+                    { nome: 'Pudim', preco: 8.00 }
+                ],
+                ingredientes: null
+            },
+            'bolo': {
+                nome: 'Bolo de Fatia',
+                emoji: '🍰',
+                tamanhos: [
+                    { nome: 'Red Velvet', preco: 12.00 },
+                    { nome: 'Brigadeiro', preco: 12.00 },
+                    { nome: 'Mousse de Morango', preco: 12.00 },
+                    { nome: 'Mousse de Maracujá', preco: 12.00 }
+                ],
+                ingredientes: null
+            },
+            'chocolate-quente': {
+                nome: 'Chocolate Quente',
+                emoji: '☕',
+                tamanhos: [
+                    { nome: 'Copo 400ml', preco: 18.00 }
+                ],
+                ingredientes: null
+            },
+            'chocolate-pao': {
+                nome: 'Chocolate Quente + Pão',
+                emoji: '🥖',
+                tamanhos: [
+                    { nome: 'Combo', preco: 22.00 }
+                ],
+                ingredientes: null
+            }
+        };
+
+        function getProdutoFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('produto') || null;
+        }
+
+        function isFinalizandoCarrinho() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('finalizar') === 'true';
+        }
+
+        // ================================================================
+        // ESTADO DO PEDIDO - Global
+        // ================================================================
+        let pedido = {
+            produto: null,
+            tamanhoIndex: null,
+            ingredientes: { selecionados: [], sorvete: null, especiais: [] },
+            quantidade: 1,
+            entrega: null,
+            endereco: '',
+            obsEntrega: '',
+            pagamento: null
+        };
+
+        let stepAtual = 2;
+        const totalSteps = 7;
+
+        // ================================================================
+        // FUNÇÕES PRINCIPAIS
+        // ================================================================
+        function goToStep(step) {
+            if (step < 2 || step > totalSteps) return;
+
+            stepAtual = step;
+
+            document.querySelectorAll('.step-content-order').forEach(el => el.classList.remove('active'));
+            const target = document.querySelector('.step-content-order[data-step="' + step + '"]');
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.step-dot-order').forEach(el => {
+                const s = parseInt(el.dataset.step);
+                const circle = el.querySelector('.circle');
+                if (s === step) {
+                    circle.style.cssText = 'background:var(--primary);color:white;box-shadow:0 2px 10px rgba(106,42,107,0.3);';
+                } else if (s < step) {
+                    circle.style.cssText = 'background:#28a745;color:white;';
+                } else {
+                    circle.style.cssText = 'background:var(--gray-200);color:var(--gray-500);';
+                }
+            });
+
+            if (step === 2) renderTamanhos();
+            if (step === 3) renderIngredientes();
+            if (step === 5) renderDecisao();
+            if (step === 6) renderEntrega();
+            if (step === 7) atualizarResumo();
+
+            document.getElementById('orderContent').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function nextStep() {
+            if (stepAtual === 2 && pedido.tamanhoIndex === null) { toast('Selecione um tamanho/sabor!'); return; }
+            if (stepAtual === 3) {
+                const prod = produtosData[pedido.produto];
+                if (prod.ingredientes && pedido.ingredientes.selecionados.length < 1) {
+                    toast('Selecione pelo menos 1 ingrediente!');
+                    return;
+                }
+            }
+            if (stepAtual === 6 && pedido.entrega === 'entrega' && !document.getElementById('enderecoInputOrder').value.trim()) {
+                toast('Preencha o endereço de entrega!');
+                return;
+            }
+            if (stepAtual === 7 && !pedido.pagamento) {
+                toast('Selecione uma forma de pagamento!');
+                return;
+            }
+            goToStep(stepAtual + 1);
+        }
+
+        function prevStep() { goToStep(stepAtual - 1); }
+
+        // ================================================================
+        // PASSO 2: TAMANHO
+        // ================================================================
+        function renderTamanhos() {
+            const container = document.getElementById('step2Container');
+            if (!container) return;
+            const prod = produtosData[pedido.produto];
+            if (!prod) return;
+
+            const subtitle = document.getElementById('tamanhoSubtitle');
+            if (prod.nome === 'Sacolé' || prod.nome === 'Bolo de Fatia') {
+                subtitle.textContent = 'Escolha o sabor desejado';
+            } else {
+                subtitle.textContent = 'Escolha o tamanho desejado';
+            }
+
+            container.innerHTML = `
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+                    ${prod.tamanhos.map((t, i) => `
+                        <div class="size-opt ${pedido.tamanhoIndex === i ? 'selected' : ''}" onclick="selectTamanho(${i})">
+                            <div style="font-size:0.9rem;font-weight:700;">${t.nome}</div>
+                            <div style="font-size:0.75rem;color:var(--primary);font-weight:600;">R$ ${t.preco.toFixed(2).replace('.', ',')}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function selectTamanho(index) {
+            pedido.tamanhoIndex = index;
+            renderTamanhos();
+        }
+
+        // ================================================================
+        // PASSO 3: INGREDIENTES
+        // ================================================================
+        function renderIngredientes() {
+            const container = document.getElementById('step3Container');
+            if (!container) return;
+            const prod = produtosData[pedido.produto];
+            if (!prod || !prod.ingredientes) {
+                container.innerHTML = `
+                    <div style="text-align:center;padding:20px;color:var(--gray-400);">
+                        <i class="fa-solid fa-check-circle" style="font-size:2rem;color:#28a745;"></i>
+                        <p style="margin-top:8px;font-weight:500;">Este produto não possui personalização</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const ing = prod.ingredientes;
+            let html = '';
+
+            if (ing.adicionais) {
+                const selected = pedido.ingredientes.selecionados || [];
+                html += `
+                    <div style="font-size:0.9rem;font-weight:700;margin:12px 0 8px;">
+                        Adicionais <span style="font-size:0.7rem;color:var(--gray-400);font-weight:400;">(máx ${ing.adicionaisGratis} grátis, extras R$ ${ing.extraPreco.toFixed(2).replace('.', ',')})</span>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                        ${ing.adicionais.map(a => `
+                            <div class="ingr-opt ${selected.includes(a) ? 'selected' : ''}" onclick="toggleAdicional('${a}')">
+                                ${a}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            if (ing.frutas) {
+                const selected = pedido.ingredientes.selecionados || [];
+                html += `
+                    <div style="font-size:0.9rem;font-weight:700;margin:12px 0 8px;">
+                        Frutas <span style="font-size:0.7rem;color:var(--gray-400);font-weight:400;">(máx ${ing.frutasMax})</span>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                        ${ing.frutas.map(f => `
+                            <div class="ingr-opt ${selected.includes(f) ? 'selected' : ''}" onclick="toggleIngrediente('${f}')">
+                                ${f}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div style="font-size:0.9rem;font-weight:700;margin:12px 0 8px;">
+                        Complementos <span style="font-size:0.7rem;color:var(--gray-400);font-weight:400;">(máx ${ing.complementosMax})</span>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                        ${ing.complementos.map(c => `
+                            <div class="ingr-opt ${selected.includes(c) ? 'selected' : ''}" onclick="toggleIngrediente('${c}')">
+                                ${c}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            if (ing.sorvetes) {
+                const sorveteAtual = pedido.ingredientes.sorvete;
+                html += `
+                    <div style="font-size:0.9rem;font-weight:700;margin:12px 0 8px;">Sorvete <span style="font-size:0.7rem;color:var(--gray-400);font-weight:400;">(escolha 1)</span></div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                        ${ing.sorvetes.map(s => `
+                            <div class="ingr-opt ${sorveteAtual === s ? 'selected' : ''}" onclick="selectSorvete('${s}')">
+                                ${s}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            if (ing.especiais) {
+                const especiaisSelecionados = pedido.ingredientes.especiais || [];
+                html += `
+                    <div style="font-size:0.9rem;font-weight:700;margin:12px 0 8px;">Adicionais Especiais <span style="font-size:0.7rem;color:var(--gray-400);font-weight:400;">(pagos)</span></div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                        ${ing.especiais.map(e => `
+                            <div class="ingr-opt ${especiaisSelecionados.includes(e.nome) ? 'selected' : ''}" onclick="toggleEspecial('${e.nome}')">
+                                ${e.nome}
+                                <span style="display:block;font-size:0.55rem;color:var(--gray-400);">+ R$ ${e.preco.toFixed(2).replace('.', ',')}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function toggleAdicional(nome) {
+            const prod = produtosData[pedido.produto];
+            const max = prod.ingredientes.adicionaisGratis;
+            const index = pedido.ingredientes.selecionados.indexOf(nome);
+            if (index > -1) {
+                pedido.ingredientes.selecionados.splice(index, 1);
+            } else {
+                if (pedido.ingredientes.selecionados.length >= max + 3) {
+                    toast(`Máximo de ${max} grátis + 3 extras permitidos`);
+                    return;
+                }
+                pedido.ingredientes.selecionados.push(nome);
+            }
+            renderIngredientes();
+        }
+
+        function toggleIngrediente(nome) {
+            const index = pedido.ingredientes.selecionados.indexOf(nome);
+            if (index > -1) {
+                pedido.ingredientes.selecionados.splice(index, 1);
+            } else {
+                const prod = produtosData[pedido.produto];
+                const max = prod.ingredientes.frutasMax || 4;
+                if (pedido.ingredientes.selecionados.length >= max) {
+                    toast(`Máximo de ${max} ingredientes permitidos`);
+                    return;
+                }
+                pedido.ingredientes.selecionados.push(nome);
+            }
+            renderIngredientes();
+        }
+
+        function selectSorvete(nome) {
+            if (pedido.ingredientes.sorvete === nome) {
+                pedido.ingredientes.sorvete = null;
+            } else {
+                pedido.ingredientes.sorvete = nome;
+            }
+            renderIngredientes();
+        }
+
+        function toggleEspecial(nome) {
+            const index = pedido.ingredientes.especiais.indexOf(nome);
+            if (index > -1) {
+                pedido.ingredientes.especiais.splice(index, 1);
+            } else {
+                pedido.ingredientes.especiais.push(nome);
+            }
+            renderIngredientes();
+        }
+
+        // ================================================================
+        // PASSO 4: QUANTIDADE
+        // ================================================================
+        function changeQty(delta) {
+            const newQty = Math.max(1, pedido.quantidade + delta);
+            pedido.quantidade = newQty;
+            document.getElementById('qtyDisplayOrder').textContent = newQty;
+        }
+
+        // ================================================================
+        // PASSO 5: DECISÃO
+        // ================================================================
+        function renderDecisao() {
+            const container = document.getElementById('step5Container');
+            if (!container) return;
+
+            const prod = produtosData[pedido.produto];
+
+            // Se não tem produto ou tamanho, mostrar mensagem
+            if (!prod || pedido.tamanhoIndex === null) {
+                container.innerHTML = `
+                    <div style="text-align:center;padding:30px 20px;color:var(--gray-400);">
+                        <i class="fa-solid fa-circle-info" style="font-size:2rem;display:block;margin-bottom:10px;color:var(--primary);"></i>
+                        <p style="font-size:1rem;">Complete as etapas anteriores primeiro.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const tamanho = prod.tamanhos[pedido.tamanhoIndex];
+            const total = calcularTotal();
+
+            container.innerHTML = `
+                <div class="decision-card">
+                    <h3>Pedido montado!</h3>
+                    <p>${prod.nome} - ${tamanho.nome} x${pedido.quantidade}</p>
+                    <p style="font-weight:700;color:var(--primary);font-size:1.2rem;margin-top:4px;">Total: R$ ${total.toFixed(2).replace('.', ',')}</p>
+                </div>
+                <div class="btn-row-center">
+                    <button class="btn-secondary-action" onclick="continuarComprando()">
+                        <i class="fa-solid fa-cart-plus"></i> Continuar comprando
+                    </button>
+                    <button class="btn-primary-action" onclick="irParaEntrega()">
+                        <i class="fa-solid fa-check"></i> Finalizar pedido
+                    </button>
+                </div>
+            `;
+        }
+
+        function continuarComprando() {
+            const prod = produtosData[pedido.produto];
+            if (!prod || pedido.tamanhoIndex === null) {
+                toast('Complete o pedido primeiro!');
+                return;
+            }
+
+            let descricao = '';
+            if (pedido.ingredientes.selecionados.length > 0) {
+                descricao = pedido.ingredientes.selecionados.join(', ');
+                if (pedido.ingredientes.sorvete) descricao += ' | Sorvete: ' + pedido.ingredientes.sorvete;
+                if (pedido.ingredientes.especiais.length > 0) descricao += ' | + ' + pedido.ingredientes.especiais.join(', ');
+            } else {
+                descricao = 'Sem personalização';
+            }
+
+            const item = {
+                nome: prod.nome + ' (' + prod.tamanhos[pedido.tamanhoIndex].nome + ')',
+                preco: calcularTotal() / pedido.quantidade,
+                quantidade: pedido.quantidade,
+                descricao: descricao
+            };
+
+            const cart = JSON.parse(localStorage.getItem('carioca_carrinho') || '[]');
+            cart.push(item);
+            localStorage.setItem('carioca_carrinho', JSON.stringify(cart));
+
+            toast('Produto adicionado ao carrinho!');
+            updateCartBadge();
+            window.location.href = 'index.html';
+        }
+
+        function irParaEntrega() {
+            const prod = produtosData[pedido.produto];
+            if (!prod || pedido.tamanhoIndex === null) {
+                toast('Complete o pedido primeiro!');
+                return;
+            }
+
+            // 1. Salvar o produto atual no carrinho
+            let descricao = '';
+            if (pedido.ingredientes.selecionados.length > 0) {
+                descricao = pedido.ingredientes.selecionados.join(', ');
+                if (pedido.ingredientes.sorvete) descricao += ' | Sorvete: ' + pedido.ingredientes.sorvete;
+                if (pedido.ingredientes.especiais.length > 0) descricao += ' | + ' + pedido.ingredientes.especiais.join(', ');
+            } else {
+                descricao = 'Sem personalização';
+            }
+
+            const item = {
+                nome: prod.nome + ' (' + prod.tamanhos[pedido.tamanhoIndex].nome + ')',
+                preco: calcularTotal() / pedido.quantidade,
+                quantidade: pedido.quantidade,
+                descricao: descricao
+            };
+
+            const cart = JSON.parse(localStorage.getItem('carioca_carrinho') || '[]');
+            cart.push(item);
+            localStorage.setItem('carioca_carrinho', JSON.stringify(cart));
+
+            updateCartBadge();
+            
+            // 2. Ir para a etapa de entrega (passo 6) com TODOS os itens do carrinho
+            goToStep(6);
+        }
+
+        // ================================================================
+        // PASSO 6: ENTREGA
+        // ================================================================
+        function renderEntrega() {
+            const container = document.getElementById('step6Container');
+            if (!container) return;
+
+            container.innerHTML = `
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+                    <div class="delivery-opt-order ${pedido.entrega === 'entrega' ? 'selected' : ''}" data-delivery="entrega" onclick="selectDelivery('entrega')">
+                        <i class="fa-solid fa-truck" style="font-size:1.8rem;color:var(--primary);display:block;margin-bottom:4px;"></i>
+                        <span style="font-weight:600;">Entrega</span>
+                    </div>
+                    <div class="delivery-opt-order ${pedido.entrega === 'retirada' ? 'selected' : ''}" data-delivery="retirada" onclick="selectDelivery('retirada')">
+                        <i class="fa-solid fa-store" style="font-size:1.8rem;color:var(--primary);display:block;margin-bottom:4px;"></i>
+                        <span style="font-weight:600;">Retirada</span>
+                    </div>
+                </div>
+                <div id="enderecoContainerOrder" style="display:${pedido.entrega === 'entrega' ? 'block' : 'none'};">
+                    <div style="margin-bottom:14px;">
+                        <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:4px;">Endereço completo *</label>
+                        <input id="enderecoInputOrder" type="text" placeholder="Rua, Número, Bairro, Referência" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--border-color);font-family:var(--font);font-size:0.95rem;">
+                    </div>
+                    <div style="margin-bottom:14px;">
+                        <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:4px;">Observações para entrega</label>
+                        <textarea id="obsEntregaOrder" placeholder="Ex: Portão verde, interfone 101" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--border-color);font-family:var(--font);font-size:0.95rem;resize:vertical;min-height:56px;"></textarea>
+                    </div>
+                </div>
+                <div class="btn-row-order">
+                    <button class="btn-secondary-order" onclick="prevStep()">← Voltar</button>
+                    <button class="btn-primary-order" onclick="nextStep()">Próximo →</button>
+                </div>
+            `;
+        }
+
+        function selectDelivery(tipo) {
+            pedido.entrega = tipo;
+            document.querySelectorAll('.delivery-opt-order').forEach(el => el.classList.remove('selected'));
+            const el = document.querySelector(`.delivery-opt-order[data-delivery="${tipo}"]`);
+            if (el) el.classList.add('selected');
+
+            const container = document.getElementById('enderecoContainerOrder');
+            if (tipo === 'entrega') {
+                container.style.display = 'block';
+            } else {
+                container.style.display = 'none';
+                document.getElementById('enderecoInputOrder').value = '';
+                document.getElementById('obsEntregaOrder').value = '';
+            }
+        }
+
+        // ================================================================
+        // PASSO 7: PAGAMENTO
+        // ================================================================
+        function selectPayment(tipo) {
+            pedido.pagamento = tipo;
+            document.querySelectorAll('.payment-opt-order').forEach(el => el.classList.remove('selected'));
+            const el = document.querySelector(`.payment-opt-order[data-pagamento="${tipo}"]`);
+            if (el) el.classList.add('selected');
+            atualizarResumo();
+        }
+
+        function calcularTotal() {
+            const prod = produtosData[pedido.produto];
+            if (!prod || pedido.tamanhoIndex === null) return 0;
+            let total = prod.tamanhos[pedido.tamanhoIndex].preco;
+            if (prod.ingredientes && prod.ingredientes.adicionais) {
+                const extrasCount = Math.max(0, pedido.ingredientes.selecionados.length - prod.ingredientes.adicionaisGratis);
+                total += extrasCount * prod.ingredientes.extraPreco;
+            }
+            if (prod.ingredientes && prod.ingredientes.especiais) {
+                prod.ingredientes.especiais.forEach(e => {
+                    if (pedido.ingredientes.especiais.includes(e.nome)) total += e.preco;
+                });
+            }
+            total *= pedido.quantidade;
+            return total;
+        }
+
+        function atualizarResumo() {
+            const cart = JSON.parse(localStorage.getItem('carioca_carrinho') || '[]');
+            
+            if (cart.length === 0) {
+                document.getElementById('resProdutoOrder').textContent = '-';
+                document.getElementById('resTamanhoOrder').textContent = '-';
+                document.getElementById('resIngredientesOrder').textContent = '-';
+                document.getElementById('resQtdOrder').textContent = '-';
+                document.getElementById('resTotalOrder').textContent = 'R$ 0,00';
+                return;
+            }
+
+            // Mostrar todos os itens do carrinho no resumo
+            let produtosText = '';
+            cart.forEach((item, index) => {
+                produtosText += item.nome;
+                if (item.descricao && item.descricao !== 'Sem personalização') {
+                    produtosText += ' (' + item.descricao + ')';
+                }
+                if (index < cart.length - 1) {
+                    produtosText += ' | ';
+                }
+            });
+            
+            document.getElementById('resProdutoOrder').textContent = produtosText || '-';
+            document.getElementById('resTamanhoOrder').textContent = '-';
+            document.getElementById('resIngredientesOrder').textContent = cart.length + ' produto(s)';
+            
+            // Quantidade total de itens no carrinho
+            let totalQtd = 0;
+            cart.forEach(item => {
+                totalQtd += (item.quantidade || 1);
+            });
+            document.getElementById('resQtdOrder').textContent = totalQtd + 'x';
+            
+            const entregaLabel = pedido.entrega === 'entrega' ? 'Entrega' : pedido.entrega === 'retirada' ? 'Retirada' : '-';
+            document.getElementById('resEntregaOrder').textContent = entregaLabel;
+            
+            const pagLabels = { dinheiro: 'Dinheiro', pix: 'Pix', cartao: 'Cartão' };
+            document.getElementById('resPagamentoOrder').textContent = pagLabels[pedido.pagamento] || '-';
+            
+            // Calcular total de TODOS os itens do carrinho
+            let total = 0;
+            cart.forEach(item => {
+                total += (item.preco || 0) * (item.quantidade || 1);
+            });
+            document.getElementById('resTotalOrder').textContent = 'R$ ' + total.toFixed(2).replace('.', ',');
+        }
+
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('carioca_carrinho') || '[]');
+            const total = cart.reduce((sum, item) => sum + (item.quantidade || 1), 0);
+            document.querySelectorAll('#cartBadgeHeader').forEach(el => {
+                el.textContent = total;
+                el.style.display = total > 0 ? 'inline' : 'none';
+            });
+        }
+
+        function finalizarPedido() {
+            const cart = JSON.parse(localStorage.getItem('carioca_carrinho') || '[]');
+            
+            if (cart.length === 0) {
+                toast('Carrinho vazio!');
+                return;
+            }
+            if (!pedido.pagamento) {
+                toast('Selecione uma forma de pagamento!');
+                return;
+            }
+            if (!pedido.entrega) {
+                toast('Selecione entrega ou retirada!');
+                return;
+            }
+            if (pedido.entrega === 'entrega' && !document.getElementById('enderecoInputOrder').value.trim()) {
+                toast('Preencha o endereço de entrega!');
+                return;
+            }
+
+            // Calcular total de TODOS os itens do carrinho
+            let total = 0;
+            cart.forEach(item => {
+                total += (item.preco || 0) * (item.quantidade || 1);
+            });
+
+            // ================================================================
+            // 1️⃣ ENVIAR PARA O BANCO DE DADOS (API)
+            // ================================================================
+            const pedidoData = {
+                itens: cart.map(item => ({
+                    nome: item.nome,
+                    quantidade: item.quantidade || 1,
+                    preco: item.preco || 0,
+                    descricao: item.descricao || ''
+                })),
+                total: total
+            };
+
+            fetch('http://localhost:3000/pedidos', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(pedidoData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('✅ Pedido salvo no banco:', data);
+            })
+            .catch(error => {
+                console.error('❌ Erro ao salvar pedido:', error);
+            });
+
+            // ================================================================
+            // 2️⃣ ENVIAR PARA O WHATSAPP (como já fazia)
+            // ================================================================
+            let msg = '==================================\n';
+            msg += '       NOVO PEDIDO\n';
+            msg += '==================================\n\n';
+            
+            cart.forEach((item, index) => {
+                const subtotal = (item.preco || 0) * (item.quantidade || 1);
+                msg += '📦 ' + item.nome + ' x' + (item.quantidade || 1) + '\n';
+                if (item.descricao && item.descricao !== 'Sem personalização') {
+                    msg += '   (' + item.descricao + ')\n';
+                }
+                msg += '   Subtotal: R$ ' + subtotal.toFixed(2).replace('.', ',') + '\n';
+                if (index < cart.length - 1) {
+                    msg += '---------------------------\n';
+                }
+            });
+            
+            msg += '\n________________________________\n\n';
+            msg += 'Tipo: ' + (pedido.entrega === 'entrega' ? 'Entrega' : 'Retirada') + '\n';
+            if (pedido.entrega === 'entrega') {
+                msg += 'Endereco: ' + document.getElementById('enderecoInputOrder').value.trim() + '\n';
+                const obs = document.getElementById('obsEntregaOrder').value.trim();
+                if (obs) msg += 'Obs: ' + obs + '\n';
+            }
+            msg += '\n________________________________\n\n';
+            msg += 'Pagamento: ' + pedido.pagamento.charAt(0).toUpperCase() + pedido.pagamento.slice(1) + '\n';
+            msg += 'Total: R$ ' + total.toFixed(2).replace('.', ',') + '\n';
+            msg += '\n==================================';
+
+            window.open('https://wa.me/' + NUMERO_WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
+        }
+
+        function toast(message) {
+            const el = document.getElementById('toast');
+            el.textContent = message;
+            el.classList.add('show');
+            clearTimeout(el._timeout);
+            el._timeout = setTimeout(() => el.classList.remove('show'), 2500);
+        }
+
+        // ================================================================
+        // RENDERIZAR CONTEÚDO PRINCIPAL
+        // ================================================================
+        function renderContent() {
+            const container = document.getElementById('orderContent');
+
+            let html = `
+                <div class="step-content-order active" data-step="2">
+                    <div class="step-title" style="font-size:1.2rem;font-weight:700;">Escolha o Tamanho</div>
+                    <div class="step-subtitle" style="color:var(--gray-500);margin-bottom:16px;" id="tamanhoSubtitle">Selecione o tamanho desejado</div>
+                    <div id="step2Container"></div>
+                    <div class="btn-row-order">
+                        <button class="btn-secondary-order" onclick="prevStep()" style="display:none;">← Voltar</button>
+                        <button class="btn-primary-order" onclick="nextStep()">Próximo →</button>
+                    </div>
+                </div>
+                <div class="step-content-order" data-step="3">
+                    <div class="step-title" style="font-size:1.2rem;font-weight:700;">Escolha os Ingredientes</div>
+                    <div class="step-subtitle" style="color:var(--gray-500);margin-bottom:16px;">Selecione os ingredientes desejados</div>
+                    <div id="step3Container"></div>
+                    <div class="btn-row-order">
+                        <button class="btn-secondary-order" onclick="prevStep()">← Voltar</button>
+                        <button class="btn-primary-order" onclick="nextStep()">Próximo →</button>
+                    </div>
+                </div>
+                <div class="step-content-order" data-step="4">
+                    <div class="step-title" style="font-size:1.2rem;font-weight:700;">Quantidade</div>
+                    <div class="step-subtitle" style="color:var(--gray-500);margin-bottom:16px;">Quantos você deseja?</div>
+                    <div class="qty-control-order">
+                        <button onclick="changeQty(-1)">−</button>
+                        <span class="qty-number" id="qtyDisplayOrder">${pedido.quantidade}</span>
+                        <button onclick="changeQty(1)">+</button>
+                    </div>
+                    <div class="btn-row-order">
+                        <button class="btn-secondary-order" onclick="prevStep()">← Voltar</button>
+                        <button class="btn-primary-order" onclick="nextStep()">Próximo →</button>
+                    </div>
+                </div>
+                <div class="step-content-order" data-step="5">
+                    <div class="step-title" style="font-size:1.2rem;font-weight:700;">Deseja continuar?</div>
+                    <div class="step-subtitle" style="color:var(--gray-500);margin-bottom:16px;">Escolha o que fazer com seu pedido</div>
+                    <div id="step5Container"></div>
+                </div>
+                <div class="step-content-order" data-step="6">
+                    <div class="step-title" style="font-size:1.2rem;font-weight:700;">Entrega ou Retirada</div>
+                    <div class="step-subtitle" style="color:var(--gray-500);margin-bottom:16px;">Como você quer receber seu pedido?</div>
+                    <div id="step6Container"></div>
+                </div>
+                <div class="step-content-order" data-step="7">
+                    <div class="step-title" style="font-size:1.2rem;font-weight:700;">Forma de Pagamento</div>
+                    <div class="step-subtitle" style="color:var(--gray-500);margin-bottom:16px;">Escolha como deseja pagar</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+                        <div class="payment-opt-order ${pedido.pagamento === 'dinheiro' ? 'selected' : ''}" data-pagamento="dinheiro" onclick="selectPayment('dinheiro')">
+                            <i class="fa-solid fa-money-bill-wave" style="font-size:1.6rem;display:block;margin-bottom:4px;color:var(--primary);"></i>
+                            <span style="font-size:0.8rem;font-weight:600;">Dinheiro</span>
+                        </div>
+                        <div class="payment-opt-order ${pedido.pagamento === 'pix' ? 'selected' : ''}" data-pagamento="pix" onclick="selectPayment('pix')">
+                            <i class="fa-brands fa-pix" style="font-size:1.6rem;display:block;margin-bottom:4px;color:var(--primary);"></i>
+                            <span style="font-size:0.8rem;font-weight:600;">Pix</span>
+                        </div>
+                        <div class="payment-opt-order ${pedido.pagamento === 'cartao' ? 'selected' : ''}" data-pagamento="cartao" onclick="selectPayment('cartao')">
+                            <i class="fa-solid fa-credit-card" style="font-size:1.6rem;display:block;margin-bottom:4px;color:var(--primary);"></i>
+                            <span style="font-size:0.8rem;font-weight:600;">Cartão</span>
+                        </div>
+                    </div>
+
+                    <div class="order-summary-box">
+                        <div class="row"><span class="label">Produto</span><span class="value" id="resProdutoOrder">-</span></div>
+                        <div class="row"><span class="label">Tamanho</span><span class="value" id="resTamanhoOrder">-</span></div>
+                        <div class="row"><span class="label">Ingredientes</span><span class="value" id="resIngredientesOrder">-</span></div>
+                        <div class="row"><span class="label">Quantidade</span><span class="value" id="resQtdOrder">-</span></div>
+                        <div class="row"><span class="label">Tipo</span><span class="value" id="resEntregaOrder">-</span></div>
+                        <div class="row"><span class="label">Pagamento</span><span class="value" id="resPagamentoOrder">-</span></div>
+                        <div class="row total"><span>Total</span><span id="resTotalOrder">R$ 0,00</span></div>
+                    </div>
+
+                    <div style="display:flex;gap:12px;margin-top:16px;">
+                        <button class="btn-primary-action" onclick="finalizarPedido()" style="flex:1;">
+                            <i class="fa-brands fa-whatsapp"></i> Finalizar Pedido
+                        </button>
+                    </div>
+                    <div style="margin-top:10px;text-align:center;">
+                        <button class="btn-secondary-order" onclick="prevStep()" style="padding:10px 24px;font-size:0.85rem;">← Voltar</button>
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = html;
+
+            // Renderizar os containers dinâmicos
+            renderTamanhos();
+            renderIngredientes();
+            renderDecisao();
+            renderEntrega();
+
+            // Restaurar seleção de pagamento
+            if (pedido.pagamento) {
+                const el = document.querySelector(`.payment-opt-order[data-pagamento="${pedido.pagamento}"]`);
+                if (el) el.classList.add('selected');
+            }
+
+            // Determinar etapa inicial
+            let stepToGo = 2;
+
+            // Se for finalização de carrinho, vai direto para entrega
+            if (isFinalizandoCarrinho()) {
+                stepToGo = 6;
+                const url = new URL(window.location);
+                url.searchParams.delete('finalizar');
+                window.history.replaceState({}, document.title, url);
+            } else if (pedido.tamanhoIndex !== null) {
+                stepToGo = 3;
+                if (pedido.ingredientes.selecionados.length > 0) stepToGo = 4;
+                if (pedido.entrega) {
+                    stepToGo = 6;
+                    if (pedido.pagamento) stepToGo = 7;
+                }
+            }
+
+            goToStep(stepToGo);
+            updateCartBadge();
+        }
+
+        // ================================================================
+        // INICIALIZAÇÃO
+        // ================================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            const produtoId = getProdutoFromURL();
+
+            if (!produtoId && !isFinalizandoCarrinho()) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Se veio produto da URL, configurar o pedido
+            if (produtoId && produtosData[produtoId]) {
+                pedido.produto = produtoId;
+                pedido.tamanhoIndex = null;
+                pedido.ingredientes = { selecionados: [], sorvete: null, especiais: [] };
+                pedido.quantidade = 1;
+                pedido.entrega = null;
+                pedido.endereco = '';
+                pedido.obsEntrega = '';
+                pedido.pagamento = null;
+                stepAtual = 2;
+            }
+
+            renderContent();
+            updateCartBadge();
+        });
+
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'carioca_carrinho') {
+                updateCartBadge();
+            }
+        });
+    </script>
+
+</body>
+</html>
