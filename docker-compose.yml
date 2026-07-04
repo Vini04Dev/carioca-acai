@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: carioca_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: carioca
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - carioca_network
+
+  backend:
+    build: ./backend
+    container_name: carioca_api
+    environment:
+      DB_HOST: postgres
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: carioca
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+    networks:
+      - carioca_network
+    restart: always
+
+  frontend:
+    image: nginx:alpine
+    container_name: carioca_frontend
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - carioca_network
+    restart: always
+
+networks:
+  carioca_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
