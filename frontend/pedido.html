@@ -1015,12 +1015,12 @@
                 total: total
             };
 
-            fetch('http://localhost:3000/pedidos', {
+            fetch('/api/pedidos', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(pedidoData)
             })
-            .then(response => response.json())
+            .then(response => response.ok ? response.json() : Promise.reject(new Error('HTTP ' + response.status)))
             .then(data => {
                 console.log('✅ Pedido salvo no banco:', data);
             })
