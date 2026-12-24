@@ -1,3 +1,24 @@
+# Dependências
 node_modules/
+
+# Senhas e configuração local
 .env
+.env.*
+!.env.example
+
+# Registros e testes
 *.log
+coverage/
+
+# Banco local e cópias
+*.sql.gz
+*.dump
+*.rar
+*.zip
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
