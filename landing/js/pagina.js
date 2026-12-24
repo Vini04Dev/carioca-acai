@@ -388,6 +388,11 @@ async function comecar() {
             scrollTo({ top: topos.calcadao + limitar(p.offsetLeft + p.offsetWidth / 2 - vw / 2, 0, largTrilho - vw) }),
         );
     });
+    // A montanha está dentro de um palco preso: o atalho rola até o primeiro passo dela.
+    $('a[href="#como-pedir"]').addEventListener('click', (e) => {
+        e.preventDefault();
+        scrollTo({ top: topos.calcadao + largTrilho - vw + vh * ALTURA * SUBIR * 0.1 });
+    });
     for (const mover of [moverAbertura, moverMontagem, moverCalcadao]) mover(0);
     requestAnimationFrame(animar);
     // Decodifica as fotos antes de elas aparecerem, para a rolagem não engasgar.

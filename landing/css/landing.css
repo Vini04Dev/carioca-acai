@@ -287,6 +287,9 @@ main {
     width: min(440px, 31vw);
     padding: 0;
 }
+#como-pedir {
+    scroll-margin-top: 30svh;
+}
 .marco h2 {
     font-size: clamp(2.8rem, 5.2vw, 4.7rem);
 }
@@ -327,7 +330,6 @@ main {
 }
 #fim .palco {
     display: grid;
-    grid-template-rows: 1fr auto;
 }
 .fecho {
     display: grid;
@@ -427,11 +429,47 @@ main {
     font-size: 1.2rem;
     white-space: nowrap;
 }
-.credito {
-    padding: 1rem var(--margem);
+
+/* Rodapé */
+.rodape {
     background: var(--polpa);
+    color: #e9d3ec;
+    font-size: 1.05rem;
+}
+.colunas {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+    gap: 2.5rem;
+    padding: 3.5rem var(--margem);
+}
+.colunas > * {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 0.2rem;
+}
+.colunas h2 {
+    margin-bottom: 0.4rem;
     color: #fff;
-    font-size: 0.98rem;
+    font: 700 1.1rem/1.4 var(--legenda);
+    letter-spacing: 0;
+}
+.rodape a {
+    padding-block: 0.4rem;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.rodape a:hover {
+    color: var(--manga);
+}
+.colunas p {
+    max-width: 19rem;
+    padding-block: 0.4rem;
+}
+.credito {
+    padding: 1.4rem var(--margem);
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+    font-size: 0.95rem;
 }
 
 /* Com movimento: palcos presos e rolagem que muda de direção. */
@@ -720,6 +758,15 @@ main {
     }
 }
 @media (max-width: 860px) {
+    .colunas {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.2rem 1.4rem;
+        padding-block: 2.8rem;
+    }
+    .colunas > :first-child,
+    .colunas > :last-child {
+        grid-column: 1 / -1;
+    }
     .cartao {
         grid-template-columns: 1fr;
         padding: 1.6rem 1.5rem;
