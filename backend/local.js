@@ -1,22 +1,23 @@
-// Roda tudo sem Docker: Postgres em memória a apresentação numa porta e o cardápio na seguinte. Só para desenvolvimento.
-const path = require('node:path');
-const express = require('express');
-const { PGlite } = require('@electric-sql/pglite');
-const { criarApp } = require('./app');
+// Para desenvolver: o site com Postgres em memória, sem instalar banco. Tudo se perde ao fechar.
+// Com --demonstracao, sobe só as páginas e a loja fica no navegador.
 const { prepararBanco } = require('./banco');
+const { criarSite } = require('./site');
 
 const porta = Number(process.env.PORT) || 8080;
+const demonstracao = process.argv.includes('--demonstracao');
+
 (async () => {
-    const banco = new PGlite();
-    await prepararBanco(banco);
-    const site = express();
-    site.get('/js/ambiente.js', (req, res) => res.type('js').send('export const DEMONSTRACAO = false;'));
-    site.use(express.static(path.join(__dirname, '../frontend')));
-    site.use(criarApp({ banco, senhaAdmin: process.env.SENHA_DA_LOJA || 'acai-local' }));
-    site.listen(porta + 1, '127.0.0.1', () =>
-        console.log(`Cardápio em http://localhost:${porta + 1} e painel em /painel.html`),
-    );
-    express()
-        .use(express.static(path.join(__dirname, '../landing')))
-        .listen(porta, '127.0.0.1', () => console.log(`Apresentação em http://localhost:${porta}`));
+    let banco;
+    if (!demonstracao) {
+        const { PGlite } = require('@electric-sql/pglite');
+        banco = new PGlite();
+        await prepararBanco(banco);
+    }
+    const senhaAdmin = process.env.SENHA_DA_LOJA || 'acai-local';
+    criarSite({ banco, senhaAdmin, demonstracao }).listen(porta, '127.0.0.1', () => {
+        const endereco = `http://localhost:${porta}`;
+        console.log(`Apresentação: ${endereco}`);
+        console.log(`Cardápio:     ${endereco}/cardapio/`);
+        console.log(`Painel:       ${endereco}/cardapio/painel.html`);
+    });
 })();

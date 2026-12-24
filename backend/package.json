@@ -5,8 +5,9 @@
   "description": "API para Carioca Açaí",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
+    "start": "node --env-file=../.env server.js",
     "local": "node local.js",
+    "demo": "node local.js --demonstracao",
     "test": "node --test testes/*.test.js"
   },
   "engines": {

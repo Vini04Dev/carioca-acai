@@ -5,11 +5,9 @@ import { limitar, misturar, suave, trecho } from './contas.js';
 const $ = (s, raiz = document) => raiz.querySelector(s);
 const $$ = (s, raiz = document) => [...raiz.querySelectorAll(s)];
 
-// O cardápio é outro site: outra porta no computador, uma pasta ao lado quando publicado.
-const local = ['localhost', '127.0.0.1'].includes(location.hostname);
-const CARDAPIO = local ? `${location.protocol}//${location.hostname}:${Number(location.port) + 1}/` : './cardapio/';
+// Cada link pode já chegar no cardápio com um produto escolhido.
 for (const link of $$('[data-cardapio]'))
-    link.href = `${CARDAPIO}index.html${link.dataset.cardapio && `?${link.dataset.cardapio}`}`;
+    link.href = `./cardapio/index.html${link.dataset.cardapio && `?${link.dataset.cardapio}`}`;
 
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const secoes = Object.fromEntries(['abertura', 'montagem', 'calcadao', 'fim'].map((id) => [id, $(`#${id}`)]));

@@ -11,10 +11,11 @@ const documentacao = require('./documentacao');
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
 /** Monta o Express: rotas do cliente, rotas da loja (com sessão) e o tratamento de erros. */
-function criarApp({ banco, senhaAdmin }) {
+function criarApp({ banco, senhaAdmin, proxies = 0 }) {
     const app = express();
     app.disable('x-powered-by');
-    app.set('trust proxy', 1); // só o Nginx fica na frente
+    // Quantos servidores a hospedagem põe na frente. Errar para mais deixa o visitante fingir outro IP.
+    app.set('trust proxy', proxies);
     app.use(express.json({ limit: '400kb' }));
 
     const lerCardapio = async () => {

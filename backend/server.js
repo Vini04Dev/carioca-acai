@@ -1,7 +1,7 @@
-// Início da API em produção: lê o .env, conecta no Postgres e só então abre a porta.
+// Início em produção: conecta no Postgres e só então abre a porta.
 const { Pool } = require('pg');
-const { criarApp } = require('./app');
 const { prepararBanco } = require('./banco');
+const { criarSite } = require('./site');
 
 const porta = Number(process.env.PORT) || 3000;
 const banco = new Pool({
@@ -17,8 +17,9 @@ banco.on('error', (falha) => console.error('Conexão com o banco caiu:', falha.m
 
 prepararBanco(banco)
     .then(() => {
-        criarApp({ banco, senhaAdmin: process.env.SENHA_DA_LOJA }).listen(porta, () => {
-            console.log(`API rodando na porta ${porta}`);
+        const proxies = Number(process.env.PROXIES) || 0;
+        criarSite({ banco, senhaAdmin: process.env.SENHA_DA_LOJA, proxies }).listen(porta, () => {
+            console.log(`Site e API na porta ${porta}`);
         });
     })
     .catch((falha) => {

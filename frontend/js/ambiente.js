@@ -1,2 +1,2 @@
-// true: tudo roda no navegador, sem servidor. O Nginx do Docker troca este arquivo por false.
+// true: tudo roda no navegador, sem servidor. Com a API, backend/site.js responde false no lugar dele.
 export const DEMONSTRACAO = true;

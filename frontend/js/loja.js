@@ -253,9 +253,6 @@ async function carregar() {
     }
 }
 
-// A apresentação é outro site: a porta anterior no computador, a pasta de cima quando publicado.
-const local = ['localhost', '127.0.0.1'].includes(location.hostname);
-$('#apresentacao').href = local ? `${location.protocol}//${location.hostname}:${Number(location.port) - 1}/` : '../';
 $('#demonstracao').hidden = !DEMONSTRACAO;
 $('#produtos').addEventListener('click', (e) => {
     const id = Number(e.target.closest('[data-produto]')?.dataset.produto);
