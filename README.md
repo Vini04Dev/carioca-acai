@@ -1,42 +1,38 @@
 # Carioca Açaí
 
-Site, cardápio digital e painel de pedidos para uma açaiteria de São Sebastião do Paraíso, MG.
+Website, digital menu and order dashboard for an açaí shop in São Sebastião do Paraíso, Brazil.
 
-O cliente monta o açaí pelo celular e acompanha o preparo. O dono recebe o pedido na hora, controla o que acabou e vê quanto vendeu.
+Customers build their açaí on their phone and follow the order as it is prepared. The owner receives orders instantly, marks what is sold out and sees how much was sold.
 
-| Apresentação | Passeio na orla |
-|---|---|
-| ![Abertura do site, com os morros do Rio ao pôr do sol](docs/apresentacao.webp) | ![Produtos no calçadão de Ipanema](docs/orla.webp) |
-| **Cardápio** | **Painel do dono** |
-| ![Cardápio com os produtos e preços](docs/cardapio.webp) | ![Vendas dos últimos sete dias no painel](docs/painel.webp) |
+![Landing page: Rio's mountains at sunset](docs/apresentacao.webp)
 
-> Projeto demonstrativo. Os pedidos e as vendas das imagens são inventados, e parte das fotos dos produtos foi gerada por IA.
+> Demo project: no order reaches a real shop, and some product photos were generated with AI. The interface is in Brazilian Portuguese.
 
-## O que faz
+## Features
 
-**Cliente**
-- Monta o pedido com tamanho, acompanhamentos e extras, e o preço muda a cada escolha
-- Escolhe entrega ou retirada e a forma de pagamento
-- Acompanha o pedido por um link só dele
+**Customer**
+- Builds the order with size, toppings and extras, with the price updating at every choice
+- Chooses delivery or pickup and the payment method
+- Tracks the order through a private link
 
-**Dono**
-- Recebe os pedidos em colunas, com aviso sonoro e impressão
-- Vê as vendas de hoje, de 7 e de 30 dias, os horários de pico e os mais vendidos
-- Edita produtos, preços e horários, e desliga o que acabou
+**Owner**
+- Receives orders in columns, with a sound alert and printing
+- Sees sales for today, 7 and 30 days, peak hours and best sellers
+- Edits products, prices and opening hours, and turns off what ran out
 
-**Apresentação**
-- Animações guiadas pela rolagem, feitas com Canvas e CSS, sem biblioteca
-- Versão com menos movimento para quem prefere
+**Landing page**
+- Scroll-driven animations made with Canvas and CSS, no libraries
+- Reduced-motion version for those who prefer it
 
-## Tecnologias
+## Tech stack
 
-- **Páginas:** HTML, CSS e JavaScript puros, com módulos ES
-- **API:** Node.js, Express e Postgres, com documentação em OpenAPI
-- **Testes:** `node:test`, com Postgres em memória (PGlite)
+- **Front end:** plain HTML, CSS and JavaScript, with ES modules
+- **API:** Node.js, Express and Postgres, documented with OpenAPI
+- **Tests:** `node:test`, with in-memory Postgres (PGlite)
 
-## Como rodar
+## Running locally
 
-Precisa do Node.js 22.12 ou mais novo.
+Requires Node.js 22.12 or newer.
 
 ```bash
 git clone https://github.com/Vini04Dev/carioca-acai.git
@@ -45,39 +41,39 @@ npm ci
 npm run local
 ```
 
-| Endereço | O que é |
+| Address | What it is |
 |---|---|
-| http://localhost:8080 | Apresentação |
-| http://localhost:8080/cardapio/ | Cardápio |
-| http://localhost:8080/cardapio/painel.html | Painel do dono. A senha local é `acai-local` |
-| http://localhost:8080/api/docs | Documentação da API |
+| http://localhost:8080 | Landing page |
+| http://localhost:8080/cardapio/ | Menu |
+| http://localhost:8080/cardapio/painel.html | Owner dashboard (local password: `acai-local`) |
+| http://localhost:8080/api/docs | API docs |
 
-O `npm run local` usa um banco em memória, então tudo se perde ao fechar.
+`npm run local` uses an in-memory database, so everything is lost when it stops.
 
-| Comando | Para quê |
+| Command | Purpose |
 |---|---|
-| `npm run demo` | Só as páginas: a loja inteira fica no navegador, com vendas de exemplo |
-| `npm test` | Testes da API, das regras e do site |
-| `npm start` | Com Postgres de verdade. Antes, copie `.env.example` para `.env` e preencha |
+| `npm run demo` | Pages only: the whole shop lives in the browser, with sample sales |
+| `npm test` | API, business rules and site tests |
+| `npm start` | Runs on a real Postgres. First copy `.env.example` to `.env` and fill it in |
 
-## Como está organizado
+## Project structure
 
-| Pasta | Conteúdo |
+| Folder | Contents |
 |---|---|
-| `landing/` | Página de apresentação |
-| `frontend/` | Cardápio, acompanhamento do pedido e painel |
-| `backend/` | API, banco e testes |
+| `landing/` | Landing page |
+| `frontend/` | Menu, order tracking and dashboard |
+| `backend/` | API, database and tests |
 
-## Decisões
+## Design decisions
 
-- **O preço é calculado no servidor.** O valor que vem do navegador é ignorado.
-- **As regras são um arquivo só.** `frontend/js/regras.js` cuida de preço, horário e validação na API e na demonstração.
-- **O cliente acompanha por uma chave aleatória.** O número do pedido não dá acesso, e o endereço não volta na resposta.
-- **O painel usa sessão em cookie `HttpOnly`**, com limite de tentativas de senha.
-- **Dinheiro é sempre em centavos**, para não haver erro de arredondamento.
+- **Prices are calculated on the server.** Any amount sent by the browser is ignored.
+- **Business rules live in a single file.** `frontend/js/regras.js` handles prices, opening hours and validation for both the API and the demo.
+- **Customers track orders with a random key.** The order number alone gives no access, and the address is never sent back.
+- **The dashboard uses an `HttpOnly` session cookie**, with a limit on password attempts.
+- **Money is always stored in cents**, to avoid rounding errors.
 
-## História
+## Background
 
-Começou em julho de 2026 como trabalho da disciplina Fundamentos em Nuvem, na UFLA. Em dezembro ganhou nova identidade visual, painel do dono e testes, e foi publicado aqui.
+It started in July 2026 as an assignment for the Cloud Fundamentals course at the Federal University of Lavras (UFLA). In December it got a new visual identity, the owner dashboard and tests, and was published here.
 
-Feito por [Vinícius Santos](https://github.com/Vini04Dev).
+Made by [Vinícius Santos](https://github.com/Vini04Dev).
