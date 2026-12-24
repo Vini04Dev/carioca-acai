@@ -1,0 +1,371 @@
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 68px;
+}
+#contagem:empty {
+    display: none;
+}
+.largura {
+    width: min(1180px, 100% - 2.5rem);
+    margin-inline: auto;
+}
+.cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--roxo);
+    color: #fff;
+}
+.cabecalho .largura {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    min-height: 68px;
+}
+.cabecalho a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+.cabecalho a:hover {
+    text-decoration: underline;
+}
+.marca-loja {
+    margin-right: auto;
+}
+
+.abertura {
+    background: var(--roxo);
+    color: #fff;
+    overflow: hidden;
+}
+.abertura .largura {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 3rem;
+    padding-block: 2.5rem 3.5rem;
+}
+.abertura p {
+    max-width: 38ch;
+    margin: 1.2rem 0 1.8rem;
+    font-size: 1.15rem;
+}
+.abertura .situacao {
+    margin-bottom: 1.2rem;
+}
+.abertura img {
+    width: calc(100% + max(1.25rem, (100vw - 1180px) / 2));
+    max-width: none;
+    height: min(440px, 56vh);
+    object-fit: cover;
+    border-radius: 28px 0 0 28px;
+}
+
+.cardapio {
+    padding-block: 4rem;
+}
+.cardapio h2 {
+    margin-bottom: 1.6rem;
+}
+.produtos {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: 1rem;
+}
+.produto {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 1rem;
+    min-height: 300px;
+    padding: 1.3rem;
+    border: 0;
+    border-radius: 18px;
+    background: var(--gelo);
+    text-align: left;
+}
+.produto img {
+    place-self: center;
+    height: 150px;
+    object-fit: contain;
+    transition: scale 0.25s;
+}
+.produto:hover img {
+    scale: 1.06;
+}
+.produto p {
+    margin: 0.3rem 0 0.6rem;
+    color: var(--suave);
+}
+.produto strong {
+    color: var(--roxo);
+}
+.produto:nth-child(3n + 2) {
+    background: #fff0cf;
+}
+.produto:nth-child(3n + 3) {
+    background: #e7f3dd;
+}
+.produto:first-child {
+    grid-row: span 2;
+    background: var(--polpa);
+    color: #fff;
+}
+.produto:first-child img {
+    height: min(400px, 60vw);
+}
+.produto:first-child h3 {
+    font-size: 2.6rem;
+}
+.produto:first-child p {
+    color: #ead7ee;
+    font-size: 1.08rem;
+}
+.produto:first-child strong {
+    color: var(--manga);
+    font-size: 1.15rem;
+}
+
+/* Um produto sozinho na última linha ocupa a linha toda. */
+@media (min-width: 901px) {
+    .produto:last-child:nth-child(3n):not(:nth-child(3)) {
+        grid-column: 1 / -1;
+        grid-template: auto / 1fr 1fr;
+        min-height: 0;
+        align-items: center;
+    }
+}
+
+.visita {
+    background: var(--gelo);
+    padding-block: 4rem;
+}
+.visita .largura {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+.visita h2 {
+    margin-bottom: 1rem;
+}
+.horarios {
+    width: 100%;
+    border-collapse: collapse;
+}
+.horarios td {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--linha);
+}
+.horarios td:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.horarios .hoje {
+    font-weight: 700;
+    color: var(--roxo);
+}
+.rodape {
+    padding: 1.6rem 0 2rem;
+    background: var(--roxo);
+    color: #fff;
+    font-size: 0.95rem;
+}
+.rodape a {
+    color: #fff;
+}
+
+.produto-escolhido {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+.produto-escolhido img {
+    width: 110px;
+    height: 120px;
+    object-fit: contain;
+}
+.quantidade {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+.quantidade button {
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--linha);
+    border-radius: 50%;
+    background: #fff;
+    font-size: 1.3rem;
+    line-height: 1;
+}
+.quantidade output {
+    min-width: 2ch;
+    text-align: center;
+    font-weight: 700;
+}
+.item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.3rem 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--linha);
+}
+.item:first-child {
+    padding-top: 0;
+}
+.item p {
+    color: var(--suave);
+    font-size: 0.95rem;
+}
+.item .falha {
+    color: var(--morango);
+    font-weight: 600;
+}
+.item > strong {
+    text-align: right;
+}
+.total {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+.vazio {
+    padding: 2rem 0;
+    text-align: center;
+}
+.vazio p {
+    margin: 0.5rem 0 1.2rem;
+    color: var(--suave);
+}
+
+.acompanhar {
+    width: min(640px, 100% - 2.5rem);
+    margin: 3rem auto 4rem;
+}
+.acompanhar h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+}
+.passos {
+    margin: 2rem 0;
+    padding: 0;
+    list-style: none;
+}
+.passos li {
+    position: relative;
+    padding: 0 0 1.6rem 2.6rem;
+    color: var(--suave);
+}
+.passos li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 3px solid var(--linha);
+    border-radius: 50%;
+    background: #fff;
+    z-index: 1;
+}
+.passos li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 0.62rem;
+    top: 1rem;
+    bottom: 0;
+    width: 3px;
+    background: var(--linha);
+}
+.passos .feito {
+    color: var(--texto);
+}
+.passos .feito::before {
+    border-color: var(--roxo);
+    background: var(--roxo);
+}
+.passos .feito:not(:last-child)::after {
+    background: var(--roxo);
+}
+.passos .atual {
+    font-weight: 700;
+}
+.passos .atual::before {
+    background: var(--manga);
+}
+.recusa {
+    margin: 1.5rem 0;
+    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    background: #fde8ec;
+}
+.resumo {
+    padding: 1.3rem;
+    border-radius: 18px;
+    background: var(--gelo);
+}
+.resumo .total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 1rem;
+}
+
+@media (max-width: 900px) {
+    .abertura .largura,
+    .visita .largura {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .abertura img {
+        width: calc(100% + 1.25rem);
+        height: 240px;
+    }
+    .produtos {
+        grid-template-columns: 1fr 1fr;
+    }
+    .produto:first-child {
+        grid-column: 1 / -1;
+    }
+    .produto:first-child img {
+        height: 260px;
+    }
+}
+@media (max-width: 600px) {
+    .cabecalho .opcional {
+        display: none;
+    }
+    .cabecalho .largura {
+        gap: 1rem;
+    }
+    .cardapio,
+    .visita {
+        padding-block: 2.6rem;
+    }
+    .produtos {
+        grid-template-columns: 1fr;
+    }
+    .produto:not(:first-child) {
+        grid-template: auto / 1fr 96px;
+        min-height: 0;
+        align-items: center;
+    }
+    .produto:not(:first-child) img {
+        grid-column: 2;
+        grid-row: 1;
+        height: 96px;
+        width: 96px;
+    }
+}
+
+/* Ajustes de respiro */
+.formas {
+    margin-top: 1rem;
+}
+#pedido h1 + p {
+    margin-top: 0.8rem;
+}
+#pedido .recusa + p {
+    margin-bottom: 1.5rem;
+}
+#pedido h1 + .explica {
+    margin: 1rem 0 1.5rem;
+}

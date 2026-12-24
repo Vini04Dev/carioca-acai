@@ -2,121 +2,71 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>Carioca Açaí</title>
-    <!-- Favicon - caminho absoluto da raiz -->
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <link rel="shortcut icon" href="/favicon.png" type="image/x-icon">
-    <link rel="apple-touch-icon" href="/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carioca Açaí: monte e peça o seu</title>
+    <meta name="description" content="Cardápio digital da Carioca Açaí, em São Sebastião do Paraíso. Monte seu açaí, peça e acompanhe o preparo.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Grandstander:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="img/icone.png">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/loja.css">
+    <script type="module" src="js/loja.js"></script>
 </head>
 <body>
-
-    <!-- ============================================================ -->
-    <!-- HEADER -->
-    <!-- ============================================================ -->
-    <header class="header">
-        <div class="header-logo" onclick="window.location.href='index.html'">
-            <img src="templates/logo.png" alt="Carioca" onerror="this.style.display='none'">
-        </div>
-        <div class="nav-links">
-            <a href="index.html" class="nav-link active">Início</a>
-            <a href="carrinho.html" class="nav-link">
-                <i class="fa-solid fa-cart-shopping"></i> Carrinho
-                <span class="cart-badge" id="cartBadgeHeader">0</span>
-            </a>
-            <a href="promocoes.html" class="nav-link">Promoções</a>
-            <a href="sobrenos.html" class="nav-link">Sobre</a>
-            <a href="pedido.html" class="nav-link primary">Pedido</a>
+    <p class="demonstracao" id="demonstracao" hidden>Demonstração: nenhum pedido chega a uma loja real. <a href="painel.html">Veja o painel do dono</a></p>
+    <header class="cabecalho">
+        <div class="largura">
+            <a class="marca-loja" href="index.html"><img src="img/logo-nome.svg" width="112" height="40" alt="Carioca"></a>
+            <a class="opcional" id="apresentacao" href="../">Conheça</a>
+            <a class="opcional" href="#cardapio">Cardápio</a>
+            <a class="opcional" href="#visita">Horários</a>
+            <a id="ultimo-pedido" hidden>Meu pedido</a>
+            <button class="botao manga" id="abrir-sacola" type="button">Sacola <span id="contagem"></span></button>
         </div>
     </header>
 
-    <!-- ============================================================ -->
-    <!-- BANNER COM SOBREPOSIÇÃO -->
-    <!-- ============================================================ -->
-    <header class="header-container">
-        <div class="banner-wrapper">
-            <img src="templates/banner.jpg" alt="Banner" class="banner-img" onerror="this.style.display='none'">
-        </div>
-        <div class="profile-wrapper">
-            <div class="logo-box">
-                <img src="templates/logo.png" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+    <main>
+        <section class="abertura">
+            <div class="largura">
+                <div>
+                    <span class="situacao" id="situacao">Consultando o horário</span>
+                    <h1>Açaí montado do seu jeito</h1>
+                    <p>Escolha o tamanho, combine frutas, cremes e caldas e acompanhe o preparo pelo celular.</p>
+                    <button class="botao manga" id="montar" type="button" hidden>Montar meu açaí</button>
+                </div>
+                <img src="img/banner.webp" width="1024" height="572" alt="Mesa de madeira com copos de açaí, bolo de chocolate, sacolés e frutas">
             </div>
-            <div class="info-box">
-                <h1 class="store-name">Carioca Açai</h1>
-                <p class="store-location"><i class="fa-solid fa-location-dot"></i> S.S. Paraíso - MG</p>
-            </div>
-        </div>
-    </header>
+        </section>
+        <div class="ondas"></div>
 
-    <!-- ============================================================ -->
-    <!-- SEÇÃO DESTAQUES (3 produtos fixos, sem carrossel) -->
-    <!-- ============================================================ -->
-    <section class="destaques-section">
-        <div class="destaques-header">
-            <h2>Destaques</h2>
-            <div class="line"></div>
-        </div>
-        <div class="destaques-grid" id="destaquesGrid">
-            <!-- Cards gerados via JS -->
-        </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- CATÁLOGO -->
-    <!-- ============================================================ -->
-    <section class="catalog-section">
-        <div class="catalog-header">
+        <section class="cardapio largura" id="cardapio">
             <h2>Cardápio</h2>
-            <div class="line"></div>
-        </div>
-        <div class="catalog-grid" id="catalogGrid"></div>
-    </section>
+            <div class="produtos" id="produtos"><p>Carregando o cardápio...</p></div>
+        </section>
 
-    <!-- ============================================================ -->
-    <!-- FOOTER -->
-    <!-- ============================================================ -->
-    <footer class="footer">
-        <div class="footer-inner">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <img src="templates/logo.png" alt="Carioca Açai" onerror="this.style.display='none'">
-                    <p>O melhor açaí e sacolé gourmet de São Sebastião do Paraíso.</p>
+        <section class="visita" id="visita">
+            <div class="largura">
+                <div>
+                    <h2>Passe na loja</h2>
+                    <p>Rua Antônio Pereira dos Santos, 470<br>Jardim Diamantina, São Sebastião do Paraíso, MG</p>
+                    <p class="formas">Pagamento em dinheiro, Pix ou cartão.</p>
                 </div>
-                <div class="footer-col">
-                    <h4>Atendimento</h4>
-                    <a>(00) 00000-0000</a>
-                    <a>contato@exemplo.com</a>
-                </div>
-                <div class="footer-col">
-                    <h4>Informações</h4>
-                    <a href="sobrenos.html">Sobre nós</a>
-                    <a href="promocoes.html">Promoções</a>
+                <div>
+                    <h2>Horários</h2>
+                    <table class="horarios"><tbody id="horarios"></tbody></table>
                 </div>
             </div>
+        </section>
+    </main>
 
-            <div class="footer-academic">
-                <img class="ufla-logo" src="templates/logo_ufla.png" alt="UFLA" onerror="this.style.display='none'">
-                <div class="acad-divider"></div>
-                <div class="acad-info">
-                    <span class="label">Fundamentos em Nuvem</span>
-                    <span class="name">Discente: Sergio Vinicius Santos</span>
-                    <span class="role">Docente: Rodrigo Aparecido</span>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <span>© 2025 Carioca Açai — Todos os direitos reservados</span>
-            </div>
-        </div>
+    <div class="ondas"></div>
+    <footer class="rodape">
+        <div class="largura">Projeto de Sergio Vinicius Santos para a disciplina Fundamentos em Nuvem, na UFLA, com o professor Rodrigo Aparecido.</div>
     </footer>
 
-    <div class="toast" id="toast"></div>
-
-    <script src="script.js"></script>
+    <dialog id="montagem" aria-labelledby="titulo-montagem"></dialog>
+    <dialog id="sacola" aria-labelledby="titulo-sacola"></dialog>
+    <div class="aviso" id="aviso" role="status"></div>
 </body>
 </html>

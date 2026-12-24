@@ -1,0 +1,341 @@
+/* Roxo da marca, ondas do calçadão de Copacabana e cores tiradas das frutas. */
+:root {
+    --roxo: #990099;
+    --polpa: #3b0842;
+    --gelo: #f6edf8;
+    --manga: #ffc02e;
+    --kiwi: #2f7d32;
+    --morango: #c81e3a;
+    --texto: #2a1030;
+    --suave: #6d5673;
+    --linha: #e2d3e6;
+    --titulo: 'Caprasimo', Georgia, serif;
+    --ondas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48'%3E%3Cg fill='%23fff'%3E%3Cpath id='o' d='M0 12C40-12 40-12 80 12S120 36 160 12V36C120 60 120 60 80 36S40 12 0 36Z'/%3E%3Cpath d='M0-36C40-60 40-60 80-36S120-12 160-36V-12C120 12 120 12 80-12S40-36 0-12Z'/%3E%3Cpath d='M0 60C40 36 40 36 80 60S120 84 160 60V84H0Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+body {
+    font:
+        500 1.03rem/1.45 'Grandstander',
+        system-ui,
+        sans-serif;
+    color: var(--texto);
+    background: #fff;
+}
+h1,
+h2,
+h3 {
+    font-family: var(--titulo);
+    font-weight: 400;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+h1 {
+    font-size: clamp(2.6rem, 6.5vw, 5rem);
+}
+h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+}
+h3 {
+    font-size: 1.35rem;
+}
+img {
+    display: block;
+    max-width: 100%;
+}
+a {
+    color: var(--roxo);
+}
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+button {
+    cursor: pointer;
+}
+[hidden] {
+    display: none !important;
+}
+:focus-visible {
+    outline: 3px solid var(--manga);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--polpa);
+}
+
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 46px;
+    padding: 0.55rem 1.3rem;
+    border: 0;
+    border-radius: 99px;
+    background: var(--roxo);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+.botao:hover {
+    background: var(--polpa);
+}
+.botao:disabled {
+    background: #b9a5bd;
+    cursor: not-allowed;
+}
+.botao.manga {
+    background: var(--manga);
+    color: var(--polpa);
+}
+.botao.manga:hover {
+    background: #ffd267;
+}
+.botao.leve {
+    background: none;
+    color: var(--roxo);
+    box-shadow: inset 0 0 0 2px var(--linha);
+}
+.botao.leve:hover {
+    background: var(--gelo);
+}
+.botao.perigo,
+.link.perigo {
+    color: var(--morango);
+}
+.link {
+    padding: 0.4rem 0;
+    border: 0;
+    background: none;
+    color: var(--roxo);
+    font-weight: 600;
+    text-decoration: underline;
+}
+.fechar {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border: 0;
+    border-radius: 50%;
+    background: var(--gelo);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+label.campo {
+    display: grid;
+    gap: 0.25rem;
+    font-weight: 600;
+}
+.campo input,
+.campo textarea,
+.campo select {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.55rem 0.8rem;
+    border: 2px solid var(--linha);
+    border-radius: 10px;
+    background: #fff;
+    font-weight: 400;
+}
+.campo small {
+    color: var(--suave);
+    font-weight: 400;
+}
+
+/* Opções de marcar: o input continua acessível, só o desenho muda. */
+.marcas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.marca {
+    position: relative;
+}
+.marca input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+.marca span {
+    display: block;
+    padding: 0.5rem 0.95rem;
+    border: 2px solid var(--linha);
+    border-radius: 99px;
+    font-weight: 500;
+}
+.marca input:hover:enabled + span {
+    border-color: var(--roxo);
+}
+.marca input:checked + span {
+    border-color: var(--roxo);
+    background: var(--roxo);
+    color: #fff;
+}
+.marca input:focus-visible + span {
+    outline: 3px solid var(--manga);
+    outline-offset: 2px;
+}
+.marca input:disabled {
+    cursor: not-allowed;
+}
+.marca input:disabled + span {
+    color: var(--suave);
+    background: var(--gelo);
+}
+.marca .acabou {
+    text-decoration: line-through;
+}
+
+dialog {
+    width: min(680px, 100vw);
+    max-width: none;
+    max-height: 92dvh;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 22px;
+    color: inherit;
+}
+dialog > form {
+    max-height: 92dvh;
+    overflow-y: auto;
+}
+dialog::backdrop {
+    background: rgb(59 8 66 / 0.6);
+}
+dialog[open] {
+    animation: entrar 0.22s ease-out;
+}
+@keyframes entrar {
+    from {
+        translate: 0 24px;
+        opacity: 0;
+    }
+}
+.topo-dialogo {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.4rem;
+    background: #fff;
+    border-bottom: 1px solid var(--linha);
+}
+.corpo-dialogo {
+    display: grid;
+    gap: 1.4rem;
+    padding: 1.4rem;
+}
+.pe-dialogo {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding: 1rem 1.4rem;
+    background: #fff;
+    border-top: 1px solid var(--linha);
+}
+fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+}
+legend {
+    padding: 0 0 0.6rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+legend small {
+    display: block;
+    color: var(--suave);
+    font-weight: 400;
+    font-size: 0.92rem;
+}
+
+.aviso {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    z-index: 50;
+    translate: -50% 200%;
+    visibility: hidden;
+    width: max-content;
+    max-width: min(92vw, 460px);
+    padding: 0.8rem 1.2rem;
+    border-radius: 12px;
+    background: var(--polpa);
+    color: #fff;
+    font-weight: 600;
+    transition:
+        translate 0.25s,
+        visibility 0.25s;
+}
+.aviso.visivel {
+    translate: -50% 0;
+    visibility: visible;
+}
+.aviso.erro {
+    background: var(--morango);
+}
+.demonstracao {
+    padding: 0.55rem 1rem;
+    background: var(--manga);
+    color: var(--polpa);
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+.demonstracao a {
+    color: inherit;
+}
+.ondas {
+    height: 72px;
+    background: var(--roxo) var(--ondas) center / 160px 48px;
+}
+.situacao {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+}
+.situacao::before {
+    content: '';
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: #ff8095;
+}
+.situacao.aberta::before {
+    background: #8be08e;
+}
+@media (max-width: 600px) {
+    dialog {
+        margin-bottom: 0;
+        border-radius: 22px 22px 0 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
