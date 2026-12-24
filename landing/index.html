@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carioca, açaí e sacolé gourmet</title>
+    <meta name="description" content="Açaí e sacolé gourmet em São Sebastião do Paraíso. Sobrevoe o Rio, passeie pelo calçadão e faça seu pedido.">
+    <meta name="theme-color" content="#990099">
+    <link rel="icon" type="image/png" href="img/icone.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Grandstander:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/landing.css">
+    <script type="module" src="js/pagina.js"></script>
+</head>
+<body>
+    <a class="botao pular" href="#fim">Pular a animação</a>
+    <header class="barra">
+        <a href="#abertura"><img src="img/logo-nome.svg" width="112" height="40" alt="Carioca, início"></a>
+        <a class="botao" data-cardapio="" href="#fim">Ver cardápio</a>
+    </header>
+
+    <main>
+        <section id="abertura">
+            <div class="palco">
+                <canvas id="rio" role="img" aria-label="Morros do Rio com o Cristo Redentor ao longe. Ao rolar, ele se aproxima e vira o i da logo da Carioca."></canvas>
+                <div class="chamada">
+                    <h1>Um pedacinho do Rio em Paraíso</h1>
+                    <p>Açaí e sacolé gourmet em São Sebastião do Paraíso, Minas Gerais.</p>
+                    <a class="botao" data-cardapio="produto=1" href="#fim">Montar meu açaí</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="montagem">
+            <div class="palco">
+                <div class="nomes" aria-hidden="true">
+                    <p>Granola Paçoca Castanha Sucrilhos Granola Paçoca Castanha</p>
+                    <p>Leite Ninho Ovomaltine Confete Leite Ninho Ovomaltine</p>
+                    <p>Sonho de Valsa Coco Ralado Amendoim Sonho de Valsa</p>
+                    <p>Mousse de Maracujá Mel Aveia Kiwi Mousse de Maracujá</p>
+                </div>
+                <div class="passos">
+                    <div class="passo"><h2>Primeiro, o açaí</h2><p>Copo de 330, 550 ou 770 ml, a partir de R$&nbsp;19,00.</p></div>
+                    <div class="passo"><h2>No meio, o creme</h2><p>Leitinho, Ovomaltine ou Nutella, por R$&nbsp;6,00 cada.</p></div>
+                    <div class="passo"><h2>Por cima, a fruta</h2><p>Banana, kiwi, morango, uva ou manga. Quatro acompanhamentos já estão no preço.</p></div>
+                    <div class="passo"><h2>E o que mais quiser</h2><p>São 29 acompanhamentos para combinar do seu jeito.</p></div>
+                </div>
+                <div class="copo" role="img" aria-label="Copo de açaí com creme, morango, banana e kiwi">
+                    <div class="vazio"></div>
+                    <img class="cheio" src="img/copo.webp" alt="">
+                    <img class="fruta" src="img/fruta-1.webp" alt="">
+                    <img class="fruta" src="img/fruta-2.webp" alt="">
+                </div>
+            </div>
+        </section>
+
+        <section id="calcadao">
+            <div class="palco">
+                <div class="praia" aria-hidden="true">
+                    <svg class="irmaos" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMax meet"><path fill="#d3c6e3" d="M0 260C80 190 150 214 230 196S360 150 430 190S640 262 1000 260Z"/><path fill="#bba9d9" d="M420 260C500 214 540 150 574 78C588 46 610 34 630 52C652 74 664 130 690 134C716 134 728 96 750 98C776 102 800 176 850 204C890 226 920 258 1000 260Z"/><path fill="#a591cb" d="M618 42C640 52 664 130 690 134C700 134 708 128 716 120C712 170 730 220 760 260H640C652 190 640 110 618 42ZM750 98C776 102 800 176 850 204C890 226 920 258 1000 260H800C800 200 780 140 750 98Z"/></svg>
+                    <div class="mar"></div>
+                    <div class="areia"></div>
+                    <div class="coqueiros"><img style="--n:1" src="img/coqueiro.svg" alt=""><img style="--n:2" src="img/coqueiro.svg" alt=""><img style="--n:3" src="img/coqueiro.svg" alt=""><img style="--n:4" src="img/coqueiro.svg" alt=""><img style="--n:5" src="img/coqueiro.svg" alt=""></div>
+                    <div class="piso"><div></div></div>
+                </div>
+                <div class="trilho">
+                    <article class="painel convite-orla"><div><h2>Bora dar uma volta na orla?</h2><p>Nem só de açaí vive a Carioca.</p></div><img class="viajante" src="img/acai-inteiro.webp" width="561" height="1200" alt=""></article>
+                    <article class="painel"><div><h2>Sacolé</h2><p>Gourmet e recheado: paçoquinha, morango com Nutella, ninho com Nutella, pudim e açaí com leite condensado.</p><strong>A partir de R$&nbsp;7,00</strong><a class="botao escuro" data-cardapio="produto=2" href="#fim">Pedir sacolé</a></div><img class="sacole" src="img/sacole.webp" width="1157" height="805" alt="Pilha de sacolés com casca de chocolate, dois cortados mostrando o recheio"></article>
+                    <article class="painel"><div><h2>Copo de frutas</h2><p>Até quatro frutas, com leite condensado, mel ou granola.</p><strong>A partir de R$&nbsp;16,00</strong><a class="botao escuro" data-cardapio="produto=3" href="#fim">Pedir copo de frutas</a></div><img class="copofrutas" src="img/copofrutas.webp" width="642" height="1200" alt="Copo com manga, kiwi, banana e morango em camadas"></article>
+                    <article class="painel"><div><h2>Bolo de fatia</h2><p>Red velvet, brigadeiro, mousse de morango ou de maracujá.</p><strong>R$&nbsp;12,00</strong><a class="botao escuro" data-cardapio="produto=4" href="#fim">Pedir bolo</a></div><img class="bolo" src="img/bolo.webp" width="771" height="835" alt="Fatia de bolo de chocolate"></article>
+                    <article class="painel duas-linhas"><div><h2>Chocolate quente</h2><p>Cremoso, na garrafa. Se quiser, com uma caixinha de pães.</p><strong>A partir de R$&nbsp;18,00</strong><a class="botao escuro" data-cardapio="produto=5" href="#fim">Pedir chocolate quente</a></div><img class="garrafa" src="img/garrafa.webp" width="380" height="1200" alt="Garrafa de chocolate quente com o selo da Carioca"></article>
+                    <svg class="encosta" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path fill="#4d1457" d="M0 1000C70 900 110 640 190 520S300 260 360 170S450 40 500 0H1000V1000Z"/><path fill="#2b0531" d="M90 1000C150 900 190 760 250 640S360 400 410 260S500 60 540 0H1000V1000Z"/></svg>
+                </div>
+                <div class="montanha">
+                    <div class="ceu"></div>
+                    <div class="sol"></div>
+                    <svg id="serra-svg" aria-hidden="true" preserveAspectRatio="none">
+                        <path id="morro" fill="#2b0531"/>
+                    </svg>
+                    <svg id="estrada-svg" aria-hidden="true" preserveAspectRatio="none">
+                        <path class="via" stroke="#4d1457" stroke-width="16"/>
+                        <path class="via" id="estrada" stroke="#ffc02e" stroke-width="7"/>
+                    </svg>
+                    <img class="cristo" src="img/cristo.svg" alt="O Cristo Redentor da logo, no alto do Corcovado">
+                    <div class="marco" style="--alto:24"><h2>Monte</h2><p>Escolha o tamanho e o que vai dentro. O preço aparece na hora.</p></div>
+                    <div class="marco direita" style="--alto:92"><h2>Envie</h2><p>Entrega ou retirada, com Pix, dinheiro ou cartão.</p></div>
+                    <div class="marco" style="--alto:160"><h2>Acompanhe</h2><p>A loja aceita, prepara e avisa. Você vê cada etapa pelo celular.</p></div>
+                    <div class="cume"><h2>De braços abertos para você</h2><p>Todos os dias, a partir das 14h. Sexta e sábado, das 13h à meia-noite.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="fim">
+            <div class="palco">
+                <div class="fecho">
+                    <h2>Deu vontade? Chama a Carioca</h2>
+                    <div class="fila">
+                        <a style="--alto:1" data-cardapio="produto=1" href="#fim"><img src="img/acai-inteiro.webp" width="561" height="1200" alt=""><b>Açaí</b><span>a partir de R$&nbsp;19,00</span></a>
+                        <a style="--alto:0.55" data-cardapio="produto=2" href="#fim"><img src="img/sacole.webp" width="1157" height="805" alt=""><b>Sacolé</b><span>a partir de R$&nbsp;7,00</span></a>
+                        <a style="--alto:0.94" data-cardapio="produto=3" href="#fim"><img src="img/copofrutas.webp" width="642" height="1200" alt=""><b>Copo de frutas</b><span>a partir de R$&nbsp;16,00</span></a>
+                        <a style="--alto:0.62" data-cardapio="produto=4" href="#fim"><img src="img/bolo.webp" width="771" height="835" alt=""><b>Bolo de fatia</b><span>R$&nbsp;12,00</span></a>
+                        <a style="--alto:0.94" data-cardapio="produto=5" href="#fim"><img src="img/garrafa.webp" width="380" height="1200" alt=""><b>Chocolate quente</b><span>a partir de R$&nbsp;18,00</span></a>
+                    </div>
+                    <div class="cartao">
+                        <div><h3>Onde</h3><p>Rua Antônio Pereira dos Santos, 470<br>Jardim Diamantina<br>São Sebastião do Paraíso, MG</p></div>
+                        <div><h3>Quando</h3><p>Segunda a quarta, 14h às 22h<br>Quinta e domingo, 14h às 23h<br>Sexta e sábado, 13h à meia-noite</p></div>
+                        <div><h3>Como</h3><p>Entrega ou retirada na loja<br>Pix, dinheiro ou cartão</p></div>
+                    </div>
+                    <a class="botao escuro pedir" data-cardapio href="#fim">Fazer pedido</a>
+                </div>
+                <p class="credito">Projeto demonstrativo de Sergio Vinicius Santos, que começou na disciplina Fundamentos em Nuvem, na UFLA. Nenhum pedido chega a uma loja real.</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

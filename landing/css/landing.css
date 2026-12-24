@@ -1,0 +1,738 @@
+:root {
+    --roxo: #990099;
+    --polpa: #3b0842;
+    --manga: #ffc02e;
+    --texto: #2a1030;
+    --legenda: 'Grandstander';
+    --titulo: 'Caprasimo', Georgia, serif;
+    --margem: max(1.4rem, (100vw - 1240px) / 2);
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+html {
+    background: var(--roxo);
+}
+body {
+    font:
+        500 1.18rem/1.45 var(--legenda),
+        system-ui,
+        sans-serif;
+    color: var(--texto);
+    background: var(--roxo);
+    overflow-x: clip;
+}
+h1,
+h2 {
+    font-family: var(--titulo);
+    font-weight: 400;
+    line-height: 0.98;
+    text-wrap: balance;
+}
+h1 {
+    font-size: clamp(3.4rem, 9.2vw, 8.4rem);
+    letter-spacing: -0.015em;
+}
+h2 {
+    font-size: clamp(2.7rem, 6.4vw, 5.8rem);
+    letter-spacing: -0.01em;
+}
+p {
+    text-wrap: pretty;
+}
+img,
+svg {
+    display: block;
+}
+a {
+    color: inherit;
+}
+:focus-visible {
+    outline: 3px solid var(--manga);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--polpa);
+}
+.botao {
+    display: inline-flex;
+    align-items: center;
+    min-height: 54px;
+    padding: 0.7rem 1.7rem;
+    border-radius: 99px;
+    background: var(--manga);
+    color: var(--polpa);
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
+.botao:hover {
+    background: #fff;
+}
+.botao.escuro {
+    background: var(--polpa);
+    color: #fff;
+}
+.botao.escuro:hover {
+    background: var(--roxo);
+}
+.pular {
+    position: fixed;
+    top: -5rem;
+    left: 1rem;
+    z-index: 20;
+}
+.pular:focus {
+    top: 1rem;
+}
+
+.barra {
+    position: fixed;
+    z-index: 10;
+    top: 14px;
+    left: 50%;
+    translate: -50%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(1240px, 100% - 1.6rem);
+    padding: 0.5rem 0.5rem 0.5rem 1.3rem;
+    border-radius: 99px;
+    background: var(--roxo);
+    color: #fff;
+}
+.barra img {
+    height: 40px;
+}
+.barra .botao {
+    min-height: 46px;
+    padding: 0.4rem 1.3rem;
+}
+
+main {
+    position: relative;
+}
+/* clip, e não hidden: assim o foco pelo teclado não rola o palco por dentro. */
+.palco {
+    position: relative;
+    min-height: 100svh;
+    overflow: clip;
+}
+
+/* Abertura */
+#abertura {
+    background: #ffb9c6;
+    color: #fff;
+}
+#abertura .palco {
+    height: 100svh;
+}
+#rio {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.chamada {
+    position: absolute;
+    inset: auto var(--margem) 6svh;
+    display: grid;
+    justify-items: start;
+    gap: 1.1rem;
+}
+.chamada h1 {
+    max-width: 9.5em;
+    font-size: clamp(2.7rem, 6.2vw, 5.8rem);
+}
+.chamada p {
+    max-width: 34ch;
+    font-size: 1.25rem;
+}
+
+/* Montagem do copo */
+#montagem {
+    background: #ffb9c6;
+}
+#montagem .palco {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding: 6rem var(--margem) 3rem;
+}
+.passos {
+    display: grid;
+    gap: 2.4rem;
+    z-index: 1;
+}
+.passo {
+    max-width: 34rem;
+}
+.passo p {
+    margin-top: 1rem;
+    max-width: 30ch;
+    font-size: 1.35rem;
+}
+.copo {
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    height: min(84svh, 900px);
+    aspect-ratio: 561 / 1200;
+}
+.copo > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.vazio {
+    background: linear-gradient(
+        95deg,
+        rgb(255 255 255 / 0.75) 14%,
+        rgb(255 255 255 / 0.3) 24%,
+        rgb(255 255 255 / 0.22) 70%,
+        rgb(255 255 255 / 0.65) 84%
+    );
+    -webkit-mask: url(../img/copo.webp) 0 0 / 100% 100%;
+    mask: url(../img/copo.webp) 0 0 / 100% 100%;
+}
+.fruta {
+    transform-origin: 50% 15%;
+}
+.nomes {
+    display: none;
+}
+
+/* Orla de Ipanema */
+#calcadao {
+    background: rgb(158 223 230);
+}
+.praia {
+    display: none;
+}
+.trilho {
+    display: flex;
+    flex-wrap: wrap;
+}
+.painel {
+    flex: 1 1 420px;
+    display: grid;
+    gap: 1.4rem;
+    align-content: space-between;
+    padding: 4rem max(1.6rem, 4vw);
+}
+.painel div {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+}
+.painel p {
+    max-width: 32ch;
+    font-size: 1.25rem;
+}
+.painel strong {
+    font-size: 1.3rem;
+}
+.painel img {
+    height: min(46svh, 420px);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+.encosta,
+.viajante {
+    display: none;
+}
+
+/* Corcovado */
+.montanha {
+    color: #fff;
+    position: relative;
+    height: 330svh;
+    background: linear-gradient(#ff9d3d, #f2604f 22%, #a8157f 40%, #5b0b63 74%, #3b0842);
+}
+.montanha svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+#estrada-svg {
+    overflow: visible;
+}
+.sol {
+    position: absolute;
+    left: 50%;
+    width: min(62vmin, 540px);
+    aspect-ratio: 1;
+    translate: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--manga);
+}
+.cristo {
+    position: absolute;
+    left: 50%;
+    width: min(37vmin, 330px);
+    translate: -53.5%;
+} /* a base fica no centro, não a figura */
+.via {
+    fill: none;
+    stroke-linecap: round;
+}
+.marco {
+    position: absolute;
+    width: min(440px, 31vw);
+    padding: 0;
+}
+.marco h2 {
+    font-size: clamp(2.8rem, 5.2vw, 4.7rem);
+}
+.marco p {
+    margin-top: 0.8rem;
+    font-size: clamp(1.3rem, 1.75vw, 1.6rem);
+    line-height: 1.4;
+}
+.marco {
+    bottom: calc(var(--alto) * 1svh);
+    left: var(--margem);
+}
+.marco.direita {
+    left: auto;
+    right: var(--margem);
+}
+.cume {
+    position: absolute;
+    top: calc(max(62svh, 380px) + 13svh);
+    left: 50%;
+    translate: -50%;
+    width: min(600px, 88vw);
+    padding: 1rem 0;
+    background: #2b0531;
+    text-align: center;
+}
+.cume h2 {
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+}
+.cume p {
+    margin-top: 0.8rem;
+    text-wrap: balance;
+}
+
+/* Fim: o sol já tomou a tela, e a seção continua no mesmo amarelo. */
+#fim {
+    background: var(--manga);
+}
+#fim .palco {
+    display: grid;
+    grid-template-rows: 1fr auto;
+}
+.fecho {
+    display: grid;
+    align-content: space-evenly;
+    justify-items: center;
+    gap: 1.2rem;
+    padding: 6.2rem 0 1.4rem;
+}
+.fecho h2 {
+    padding-inline: 1.4rem;
+    text-align: center;
+    font-size: clamp(2.4rem, min(4.6vw, 8.4svh), 4.6rem);
+}
+/* A fila: produtos sempre de frente, todos na mesma linha de chão. */
+.fila {
+    --foto: 28svh;
+    position: relative;
+    width: 100%;
+    height: calc(var(--foto) + 5.2rem);
+    overflow-x: clip;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.fila:active {
+    cursor: grabbing;
+}
+.fila a {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    display: grid;
+    justify-items: center;
+    color: var(--texto);
+    text-decoration: none;
+    line-height: 1.25;
+    white-space: nowrap;
+    will-change: transform;
+}
+.fila img {
+    height: calc(var(--foto) * var(--alto));
+    width: auto;
+    margin-bottom: 1rem;
+    transform-origin: 50% 100%;
+}
+.fila a::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    bottom: 3.45rem;
+    width: 88%;
+    height: 1.3rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(120 50 0 / 0.45), transparent);
+}
+.fila b {
+    font: 400 1.45rem/1.2 var(--titulo);
+}
+.fila span {
+    font-weight: 600;
+}
+.fila a:hover b {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+}
+/* O cartão de informações: fixo, na cor da marca, tudo centralizado. */
+.cartao {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    gap: 1.3rem 2.4rem;
+    text-align: center;
+    width: min(1240px, 100% - 2 * 1.4rem);
+    padding: 1.4rem 2.2rem;
+    border-radius: 28px;
+    background: var(--roxo);
+    color: #fff;
+}
+.cartao h3 {
+    margin-bottom: 0.35rem;
+    color: var(--manga);
+    font: 400 1.5rem/1.1 var(--titulo);
+}
+.cartao p {
+    font-size: 1.05rem;
+    line-height: 1.45;
+}
+.cartao p {
+    text-wrap: balance;
+}
+.pedir {
+    justify-content: center;
+    min-height: 58px;
+    padding-inline: 2.1rem;
+    font-size: 1.2rem;
+    white-space: nowrap;
+}
+.credito {
+    padding: 1rem var(--margem);
+    background: var(--polpa);
+    color: #fff;
+    font-size: 0.98rem;
+}
+
+/* Com movimento: palcos presos e rolagem que muda de direção. */
+.movimento #abertura {
+    height: 520svh;
+}
+.movimento #montagem {
+    height: 660svh;
+}
+/* A orla sobe por trás do copo, que continua preso na tela até pousar na calçada. */
+.movimento #calcadao {
+    position: relative;
+    z-index: 1;
+    margin-top: -100svh;
+}
+.movimento #fim {
+    position: relative;
+    z-index: 1;
+}
+.movimento #montagem > .palco {
+    z-index: 2;
+    pointer-events: none;
+}
+.movimento .copo {
+    transform-origin: 50% 100%;
+}
+.movimento section:not(#fim) > .palco {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+}
+.movimento .passos {
+    gap: 0;
+}
+.movimento .passo {
+    grid-area: 1 / 1;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+.movimento .nomes {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: space-evenly;
+    padding-top: 5rem;
+}
+.nomes p {
+    width: max-content;
+    font: 400 clamp(4rem, 15svh, 9rem)/1 var(--titulo);
+    color: #ffa3b5;
+    white-space: nowrap;
+    will-change: transform;
+}
+
+.movimento .praia {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: linear-gradient(rgb(158 223 230) 20%, #fdf0cf 62%);
+}
+.praia > * {
+    position: absolute;
+}
+.irmaos {
+    left: 0;
+    bottom: 37%;
+    width: 145%;
+    height: 30%;
+}
+.mar {
+    inset: 63% 0 27%;
+    background: linear-gradient(#3fb3bd, #7fd6d3 82%, #fff 83%, #fff 92%, #f6dfae 93%);
+}
+.areia {
+    inset: 73% 0 0;
+    background: #f6dfae;
+}
+.coqueiros {
+    left: 0;
+    bottom: 21%;
+    height: 74%;
+    display: flex;
+    width: 480vw;
+}
+.coqueiros img {
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--n) * 96vw - 3vw);
+    height: 100%;
+    width: auto;
+    translate: -50%;
+}
+.coqueiros img:nth-child(even) {
+    height: 86%;
+    transform: scaleX(-1);
+}
+.piso {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22%;
+    overflow: hidden;
+    perspective: 640px;
+    perspective-origin: 50% -60%;
+    border-top: 5px solid #d9cfc4;
+}
+.piso div {
+    position: absolute;
+    top: 0;
+    left: -60vw;
+    width: calc(220vw + 480px);
+    height: 420%;
+    background: url(../img/ipanema.webp) 0 0 / 480px 315px;
+    transform-origin: 50% 0;
+    will-change: transform;
+}
+
+.movimento .trilho {
+    position: relative;
+    flex-wrap: nowrap;
+    width: max-content;
+    height: 100%;
+    will-change: transform;
+}
+.movimento .painel {
+    flex: none;
+    position: relative;
+    width: 96vw;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    gap: 3.5vw;
+    padding: 0 5vw 8svh 7vw;
+}
+/* O texto termina logo acima do mar, colado no produto dele. */
+.movimento .painel > div {
+    flex: none;
+    max-width: 44vw;
+    margin-bottom: 30svh;
+}
+.movimento .painel .viajante {
+    display: block;
+    height: 60svh;
+    transform-origin: 50% 100%;
+}
+.movimento .painel h2 {
+    font-size: clamp(2.7rem, min(6.4vw, 11svh), 5.8rem);
+}
+.movimento .painel img {
+    flex: none;
+    height: 52svh;
+    max-width: 40vw;
+    object-position: 50% 100%;
+    filter: drop-shadow(0 14px 10px rgb(43 5 49 / 0.45));
+}
+.movimento .painel .sacole {
+    height: 38svh;
+}
+.movimento .painel .bolo {
+    height: 40svh;
+}
+.movimento .painel .garrafa,
+.movimento .painel .copofrutas {
+    height: 55svh;
+}
+.movimento .duas-linhas h2 {
+    width: min-content;
+}
+.movimento .convite-orla h2 {
+    max-width: 7.6em;
+    width: max-content;
+}
+.movimento .convite-orla p {
+    max-width: 13em;
+    margin-top: 0.4rem;
+    font: 700 clamp(1.7rem, min(3vw, 5.2svh), 2.9rem)/1.15 var(--legenda);
+}
+.movimento .encosta {
+    display: block;
+    flex: none;
+    width: 226vw;
+    height: 100%;
+    margin-left: -20vw;
+}
+
+.movimento .montanha {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: none;
+    transform-origin: 50% 0;
+}
+.montanha > .ceu {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#ff9d3d, #f2604f 22%, #a8157f 40%, #5b0b63 74%, #3b0842);
+}
+.movimento .marco {
+    opacity: 0;
+    transform: translateY(-36px);
+    transition:
+        opacity 0.6s,
+        transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.movimento .marco.chegou {
+    opacity: 1;
+    transform: none;
+}
+
+@media (max-aspect-ratio: 1/1) {
+    h1 {
+        letter-spacing: -0.01em;
+    }
+    #montagem .palco {
+        grid-template-columns: 1fr;
+        align-content: start;
+        gap: 1.4rem;
+        padding: 6.4rem 1.6rem 2rem;
+    }
+    .copo {
+        height: 62svh;
+    }
+    .movimento .copo {
+        position: absolute;
+        bottom: 3svh;
+        left: 50%;
+        margin-left: calc(31svh * -561 / 1200);
+    }
+    .passo p {
+        margin-top: 0.7rem;
+        font-size: 1.15rem;
+    }
+    .movimento .painel {
+        width: 100vw;
+        align-items: flex-start;
+        padding: 13svh 1.6rem 0;
+    }
+    .movimento .painel > div {
+        max-width: 100%;
+        margin-bottom: 0;
+    }
+    .movimento .painel div {
+        gap: 0.7rem;
+    }
+    .movimento .painel p {
+        font-size: 1.1rem;
+    }
+    .movimento .painel img,
+    .movimento .painel .viajante {
+        position: absolute;
+        inset: auto 0 6svh;
+        margin-inline: auto;
+        height: 38svh;
+        max-width: 80vw;
+    }
+    .movimento .painel .sacole,
+    .movimento .painel .bolo {
+        height: 27svh;
+    }
+    .movimento .painel .garrafa,
+    .movimento .painel .copofrutas {
+        height: 40svh;
+    }
+    .movimento .painel .viajante {
+        height: 42svh;
+    }
+    .movimento .convite-orla p {
+        font-size: 1.6rem;
+    }
+    .coqueiros img,
+    .coqueiros img:nth-child(even) {
+        left: calc(var(--n) * 100vw);
+        height: 38%;
+    }
+    .marco,
+    .marco.direita {
+        left: 1.4rem;
+        right: auto;
+        width: 80vw;
+        padding: 0.8rem 0.8rem 0.8rem 0;
+        background: #2b0531;
+    }
+    .fila {
+        --foto: 30svh;
+    }
+}
+@media (max-width: 860px) {
+    .cartao {
+        grid-template-columns: 1fr;
+        padding: 1.6rem 1.5rem;
+    }
+    .pedir {
+        width: calc(100% - 2 * 1.4rem);
+    }
+}
+@media (max-height: 560px) {
+    h1 {
+        font-size: 3.2rem;
+    }
+    h2 {
+        font-size: 2.6rem;
+    }
+}
